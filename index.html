@@ -1,95 +1,237 @@
 <!DOCTYPE html>
-<html>
+<html lang="tr">
 
 <head>
-  <!-- Basic -->
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <!-- Mobile Metas -->
+
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <!-- Site Metas -->
   <meta name="google-site-verification" content="LWJYYbqD37i2WcYpCKUhuafECamUd_M9YCRwsS-lMoQ" />
-  <meta name="keywords" content="Muhammed Emin BALCI, Computer Engineer, Bilgisayar, Mühendis, kkü, Kırıkkale Üniversitesi, Bomba İmha Uzmanı,Muhammed Emin Balcı, bilgisayar mühendisi, portföy, yazılım geliştirici, Ankara, Türkiye, .NET, Unity, STM32 " />
-  <meta name="description" content="kişisel web sitesi" />
-  <meta name="author" content="Muhammed Emin BALCI" />
 
-  <title>Muhammed Emin Balcı - Bilgisayar Mühendisi</title>
+  <meta name="description" content="Muhammed Emin Balcı kişisel web sitesi. Junior .NET Developer / Backend Developer odaklı portföy ve projeler." />
+  <meta name="author" content="Muhammed Emin Balcı" />
+  <meta name="keywords"
+    content="Muhammed Emin Balcı, bilgisayar mühendisi, yazılım geliştirici, junior .NET developer, backend developer, C#, ASP.NET Core, Web API, PostgreSQL, Ankara, Türkiye, portföy" />
 
-  <!-- slider stylesheet -->
+  <title>Muhammed Emin Balcı | Junior .NET Developer</title>
+
   <link rel="stylesheet" type="text/css"
     href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.1.3/assets/owl.carousel.min.css" />
-
-
-  <!-- font wesome stylesheet -->
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
-
-  <!-- bootstrap core css -->
   <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
-
-  <!-- fonts style -->
   <link href="https://fonts.googleapis.com/css?family=Poppins:400,600,700&display=swap" rel="stylesheet">
-  <!-- Custom styles for this template -->
+
   <link href="css/style.css" rel="stylesheet" />
-  <!-- responsive style -->
   <link href="css/responsive.css" rel="stylesheet" />
 
   <style>
-    .img-box img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
+    .project-card {
+      padding: 14px;
+      border-radius: 12px;
+      margin: 12px 0;
+      border: 1px solid rgba(0, 0, 0, .12);
+      background: rgba(255, 255, 255, .85);
     }
+
+    .project-card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .project-card p {
+      margin: 0 0 10px;
+      opacity: .9;
+    }
+
+    .project-card a {
+      margin-right: 10px;
+      font-weight: 600;
+    }
+
+    .contact-links a {
+      display: inline-block;
+      margin-right: 10px;
+    }
+
+    .simple-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .simple-list li {
+      margin-bottom: 10px;
+    }
+
+    .box {
+      margin-bottom: 30px;
+    }
+
+    /* === Bootstrap row'u ASLA bozma: display:flex verme! === */
+
+    /* Kutuları şeffaf yap (beyaz kutu yok) */
+    .service_section .box {
+      width: 100%;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 15px 0 35px !important;
+      display: block !important;
+      text-align: left !important;
+      align-items: initial !important;
+    }
+
+    .service_section .box .img-box {
+      margin: 0 0 10px;
+    }
+
+    .service_section .box h4 {
+      margin: 10px 0 14px;
+      font-weight: 700;
+    }
+
+    /* Liste düzeni */
+    .simple-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .simple-list li {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(0, 0, 0, .12);
+    }
+
+    .simple-list li:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .simple-list h5 {
+      margin: 0 0 4px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .simple-list .meta {
+      display: block;
+      opacity: .85;
+      font-size: .95rem;
+      line-height: 1.4;
+    }
+
+    /* Liste içindeki linkler "etiket gibi" ama kutusuz */
+    .simple-list a {
+      display: inline-block;
+      margin-top: 6px;
+      margin-right: 12px;
+      color: #e93f1a;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .simple-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* Detay butonu */
+    .service_section .box .detail-btn {
+      display: inline-block;
+      padding: 6px 22px;
+      border: 1px solid #e93f1a;
+      color: #e93f1a;
+      text-transform: uppercase;
+      margin-top: 14px;
+      background: transparent;
+    }
+
+    .service_section .box .detail-btn:hover {
+      background: #e93f1a;
+      color: #fff;
+    }
+
+    /* === Aynı hizada başlasın: satırdaki kolonları stretch yap === */
+    .row.align-items-stretch {
+      align-items: stretch;
+    }
+
+    .service_section .box .img-box{
+      height: 56px;                 /* hepsi aynı yükseklik */
+      display: flex;
+      align-items: center;          /* dikey ortala */
+      justify-content: flex-start;  /* solda dursun */
+      margin: 0 0 10px 0 !important;
+    }
+
+    .service_section .box .img-box img{
+      max-height: 44px;             /* ikonları eşitle */
+      width: auto;
+      display: block;
+    }
+
+    /* Sağdaki kutuların da sola hizalı görünmesi (bazı classlar kalmışsa diye) */
+    .service_section .box{
+      text-align: left !important;
+    }
+
+    /* Mobilde biraz nefes */
+    @media (max-width: 767px) {
+      .service_section .box {
+        margin-bottom: 25px !important;
+      }
+    }
+
   </style>
 </head>
 
 <body>
   <div class="hero_area">
-    <!-- header section strats -->
+
     <header class="header_section">
       <div class="container">
         <nav class="navbar navbar-expand-lg custom_nav-container pt-3">
           <a class="navbar-brand mr-5" href="index.html">
-            <img src="images/logo.png" alt="">
-            <span>
-              Muhammed Emin BALCI 
-        
-            </span>
+            <img src="images/logo.png" alt="Logo">
+            <span>Muhammed Emin Balcı</span>
           </a>
+
           <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Menüyü Aç/Kapat">
             <span class="navbar-toggler-icon"></span>
           </button>
+
           <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <div class="d-flex ml-auto flex-column flex-lg-row align-items-center">
-              <ul class="navbar-nav  ">
+              <ul class="navbar-nav">
                 <li class="nav-item active">
-                  <a class="nav-link" href="index.html">Home <span class="sr-only">(current)</span></a>
+                  <a class="nav-link" href="index.html">Ana Sayfa</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="about.html"> About </a>
+                  <a class="nav-link" href="about.html">Hakkımda</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="service.html"> Informations </a>
+                  <a class="nav-link" href="service.html">Bilgiler</a>
                 </li>
-                
               </ul>
-              <form class="form-inline">
-                <button class="btn  my-2 my-sm-0 nav_search-btn" type="submit"></button>
-              </form>
             </div>
           </div>
         </nav>
       </div>
     </header>
-    <!-- end header section -->
-    <!-- slider section -->
-    <section class=" slider_section position-relative">
+
+    <!-- Slider -->
+    <section class="slider_section position-relative">
       <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+
         <ol class="carousel-indicators">
           <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active">01</li>
-          <li data-target="#carouselExampleIndicators" data-slide-to="1">02</li>
         </ol>
+
         <div class="carousel-inner">
+
           <div class="carousel-item active">
             <div class="container">
               <div class="row">
@@ -97,452 +239,251 @@
                   <div class="detail-box">
                     <div>
                       <h1>
-                        Hoşgeldin! <br>
+                        Merhaba! <br>
                         <span>
-                          Muhammed Emin BALCI <br>
-                          Bilgisayar Mühendisi
+                          Muhammed Emin Balcı <br>
+                          Junior .NET Developer
                         </span>
                       </h1>
+
                       <p>
-                        
+                        .NET / C# ile backend geliştirme, REST API, veritabanı tasarımı üzerine çalışıyorum.
                       </p>
-                      <div class="btn-box">
-                        <a href="mailto:meminbalci06@gmail.com" class="btn-1">
-                          iletişime geçin
-                        </a>
+
+                      <div class="btn-box contact-links">
+                        <a href="mailto:meminbalci06@gmail.com" class="btn-1">E-posta</a>
+                        <a href="https://www.linkedin.com/in/muhammed-emin-balc%C4%B1-96bb33109/" class="btn-1"
+                          target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://github.com/Mebalci" class="btn-1" target="_blank" rel="noopener">GitHub</a>
                       </div>
+
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="carousel-item">
-            <div class="container">
-              <div class="row">
-                <div class="col-md-7">
-                  <div class="detail-box">
-                    <div>
-                      <h1>
-                        Welcome To <br>
-                        <span>
-                          Muhammed Emin BALCI <br>
-                          Computer Engineer
-                        </span>
-                      </h1>
-                      <p>
-                        
-                      </p>
-                      <div class="btn-box">
-                        <a href="mailto:meminbalci06@gmail.com" class="btn-1">
-                          Contact Us
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+
         </div>
+
         <div class="custom_carousel-control">
           <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
-            <span class="sr-only">Previous</span>
+            <span class="sr-only">Önceki</span>
           </a>
           <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
-            <span class="sr-only">Next</span>
+            <span class="sr-only">Sonraki</span>
           </a>
         </div>
+
       </div>
     </section>
-    <!-- end slider section -->
   </div>
 
-  <!-- about section -->
-
+  <!-- Hakkımda kısa -->
   <section class="about_section layout_padding">
     <div class="container">
       <div class="row">
+
         <div class="col-md-6">
           <div class="detail-box">
             <div class="heading_container">
-              <h2>
-                Hakkımda
-              </h2>
+              <h2>Hakkımda</h2>
             </div>
+
             <p>
-              Merhaba, ben Muhammed Emin Balcı. 1994 yılında Ankara’da doğdum. Elektronik Haberleşme ve İşletme bölümlerinden mezun oldum. 
-              Son olarak 2025 yılında Bilgisayar Mühendisliği alanından mezun oldum.
+              Bilgisayar Mühendisliği (2025) mezunuyum. Junior .NET Developer / Backend Developer pozisyonlarında
+              kendimi geliştirmeyi ve gerçek projelerde katkı sağlamayı hedefliyorum.
             </p>
-            <p>
-              Önceki deneyimlerim sayesinde farklı insanlarla ve ekiplerle çalışma fırsatı yakaladım. 
-              Yazılım alanında kendimi geliştiriyorum ve bu kişisel web sitemde sizlerle CV’mi paylaşmak istedim.
-            </p>
-            <a href="https://www.linkedin.com/in/muhammed-emin-balc%C4%B1-96bb33109/">
-              Linkedin
-            </a>
+
+            <a href="about.html">Devamını oku</a>
           </div>
         </div>
+
         <div class="col-md-6">
           <div class="img-box">
-            <img src="images/about-img.png" alt="">
+            <img src="images/about-img.png" alt="Hakkımda">
           </div>
         </div>
+
       </div>
     </div>
   </section>
-  <!-- end about section -->
+
+ <!-- Bilgiler -->
+
   <div class="body_bg layout_padding">
 
-    <!-- service section -->
-
-    <section class="service_section ">
+    <section class="service_section">
       <div class="container">
         <div class="heading_container">
-          <h2>
-            Bilgiler
-          </h2>
+          <h2>Bilgiler</h2>
         </div>
       </div>
+
       <div class="container">
-        <div class="row">
+
+        <!-- 1. satır -->
+        <div class="row align-items-stretch">
+
+          <!-- Eğitim -->
           <div class="col-md-6">
             <div class="box">
               <div class="img-box">
-                <img src="images/s-1.png" alt="">
+                <img src="images/s-1.png" alt="Eğitim">
               </div>
-              <h4>
-                Eğitim
-              </h4>
-              <p>
-                Kırıkale Üniversitesi  <br>
-                Bilgisayar Mühendisliği <br>
-                2021-2025
-                <hr>
-                Anadolu Üniversitesi <br>
-                İşletme <br>
-                2014-2017
-                <hr>
-                Milli Savunma Üniversitesi <br>
-                Elektronik Haberleşme <br>
-                2012-2014          
-                          
-              </p>
-              <a class="nav-link" href="readmore.html">
-                Read More
-              </a>
+              <h4>Eğitim</h4>
+
+              <ul class="simple-list">
+                <li>
+                  <h5>Kırıkkale Üniversitesi</h5>
+                  <span class="meta">Bilgisayar Mühendisliği • 2021 – 2025</span>
+                </li>
+                <li>
+                  <h5>Anadolu Üniversitesi</h5>
+                  <span class="meta">İşletme • 2014 – 2018</span>
+                </li>
+                <li>
+                  <h5>Milli Savunma Üniversitesi</h5>
+                  <span class="meta">Elektronik Haberleşme • 2012 – 2014</span>
+                </li>
+              </ul>
+
+              <a class="detail-btn" href="readmore.html">Detay</a>
             </div>
           </div>
-          <div class="col-md-6">
-            <div class="box align-items-end align-items-md-start text-right text-md-left">
-              <div class="img-box">
-                <img src="images/s-2.png" alt="">
-              </div>
-              <h4>
-                İş Deneyimi
-              </h4>
-              <p>
-                Yazılım Geliştirici <br>
-                Stajer <br>
-                Başarsoft, Ankara <br>
-                Agu 2025 - Eyl 2025
-                <hr>
-                Önyüz Geliştirici <br>
-                Stajer <br>
-                Gib Teknoloji, Ankara <br>
-                Tem 2024 - Eyl 2024
-                <hr>
-                Barista <br>
-                Mona Cafe, Ankara <br>
-                May 2022 - Tem 2022
-                <hr>
-                Depo Elamanı <br>
-                Benishti (Mertsa), Ankara <br>
-                Ağu 2021 - Eki 2021  
-                <hr>
-                Gayrimenkul Danışmanı <br>
-                Bey Emlak, Ankara <br>
-                Haz 2021 - Ağu 2021
-                <hr>
-                Bomba İmha Uzmanı <br>
-                Hava Kuvvetleri, İzmir, Ankara, Adana<br>
-                Eyl 2014 - May 2021
-                <hr>
-              </p>
-              <a class="nav-link" href="readmoreiş.html">
-                Read More
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="row">
+
+          <!-- İş deneyimi -->
           <div class="col-md-6">
             <div class="box">
               <div class="img-box">
-                <img src="images/s-3.png" alt="">
+                <img src="images/s-2.png" alt="İş Deneyimi">
               </div>
-              <h4>
-                Sertifikalar
-              </h4>
-              <p>
-                HTML5 ile Web Geliştirme <br>
-              BTK Akademis 
-              <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;May 2023<hr>
 
-              CyberOps Associate <br>
-              Cisco <br>
-              Akbank Gençlik Akademisi &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nis 2023<hr>
-                          
-              CCNAv7: Ağlara Giriş (ITN) <br>
-              Cisco <br>
-              Akbank Gençlik Akademisi &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Oca 2023<hr>
-              
-              Linux Giriş <br>
-              Cisco <br>
-              Akbank Gençlik Akademisi &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ara 2022<hr>
+              <h4>İş Deneyimi</h4>
 
-              </p>
-              <a class="nav-link" href="readmoresertifika.html">
-                Read More
-              </a>
+              <ul class="simple-list">
+                <li>
+                  <h5>Başarsoft — Yazılım Geliştirici (Stajyer)</h5>
+                  <span class="meta">Ankara • Ağustos 2025 – Eylül 2025</span>
+                </li>
+                <li>
+                  <h5>GİB Teknoloji — Frontend Developer (Stajyer)</h5>
+                  <span class="meta">Ankara • Temmuz 2024 – Eylül 2024</span>
+                </li>
+                <li>
+                  <h5>Hava Kuvvetleri — Bomba İmha Uzmanı</h5>
+                  <span class="meta">2014 – 2021</span>
+                </li>
+              </ul>
+
+              <a class="detail-btn" href="readmoreis.html">Detay</a>
             </div>
           </div>
+
+        </div>
+
+        <!-- 2. satır -->
+        <div class="row align-items-stretch">
+
+          <!-- Projeler -->
           <div class="col-md-6">
-            <div class="box align-items-end align-items-md-start text-right text-md-left">
+            <div class="box">
               <div class="img-box">
-                <img src="images/s-4.png" alt="">
+                <img src="images/s-3.png" alt="Projeler">
               </div>
-              <h4>
-                Kişisel Bilgiler
-              </h4>
-              <p>
-                Doğum tarihi <br>
-                27 Haziran 1994 <br>
-                <hr>
-                Doğum yeri <br>
-                Ankara <hr>
 
-                Ehliyet <br>
-                B Bl C CI Dl <hr>
+              <h4>Projeler</h4>
 
-                Cinsiyet <hr>
-                Erkek <hr>
+              <ul class="simple-list">
+                <li>
+                  <h5>Vergi Bilinci Web Portalı (GİB)</h5>
+                  <span class="meta">React.js • Frontend • Admin Panel</span>                  
+                </li>
 
-                Uyruk <br>
-                Türk <hr>
+                <li>
+                  <h5>ÖzkanWood — Kurumsal Web Sitesi</h5>
+                  <span class="meta">React.js • Trendyol API (Python) • Netlify</span>                  
+                </li>
 
-                Medeni durum <br>
-                Bekar <hr>
+                <li>
+                  <h5>Kayıp Eşya Platformu (Bitirme Projesi)</h5>
+                  <span class="meta">.NET Core MVC • MySQL • Flask • BERT Eşleştirme</span>
+                </li>
+              </ul>
 
-                Linkedln <br>
-                linkedin.com/in/muhammed
-                -emin-baIcı-96bb33109 <hr>
-              </p>
-              
+              <a class="detail-btn" href="readmoreprojects.html">Detay</a>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- end service section -->
-
-    <!-- quote section -->
-
-    
-
-    <!-- end quote section -->
-
-
-    <!-- contact section -->
-
-   
-
-    <!-- end contact section -->
-
-    <!-- client section -->
-
-    <section class="client_section layout_padding-top">
-      <div class="d-flex justify-content-center">
-        <div class="heading_container">
-          <h2>
-            Profil
-          </h2>
-        </div>
-      </div>
-      <div class="container layout_padding2">
-        <div id="carouselExample2Indicators" class="carousel slide" data-ride="carousel">
-          <ol class="carousel-indicators">
-            <li data-target="#carouselExample2Indicators" data-slide-to="0" class="active"></li>
-          </ol>
-          <div class="carousel-inner">
-            <div class="carousel-item ">
-              <div class="client_container">
-                <div class="client-id">
-                  <div class="img-box">
-                    <img src="images/client.jpg" alt="Kendim">
-                  </div>
-                  <div class="client_name">
-                    <div>
-                      <h3>
-                        Muhammed Emin BALCI
-                      </h3>
-                      <p>
-                        Bilgisayar Mühendisi
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="client_detail">
-                  <div class="client_text">
-                    <blockquote>
-                      <p>
-                          Tecrübelerim doğrultusunda farklı insanlarla birlikte çalışma, bir
-                          takmda yer alma fırsatım oldu. İşini severek yapan ve detayları çok
-                          önemseyen biriyim. Yeni şeyler öğrenmeyi, yeteneklerimi geliştirmeyi
-                          çok önemsiyor, bu amaçla insan ilişkilerinin öğreticiliğinden
-                          faydalanmak gerektiğini düşünüyorum. İş yaşamında efektif ve hızlı
-                          olmak konusunda son derece özverili ve hevesli olduğumu,
-                          pozisyonun gerektirdiği sorumluluğu merak ve istekle üzerime almak
-                          istediğimi belirtmek isterim. istekli, özenli ve dikkatli çalışmanın
-                          mutlaka başarı ile sonuçlanacağının bilincindeyim. Eğitim hayatıma
-                          Bilgisayar Mühendisliği Bölümünde 4. sınıfta devam etmekteyim.
-                      </p>
-                          
-                    </blockquote>
-                  </div>
-                </div>
+          <!-- Sertifikalar -->
+          <div class="col-md-6">
+            <div class="box">
+              <div class="img-box">
+                <img src="images/s-4.png" alt="Sertifikalar">
               </div>
-            </div>
-            <div class="carousel-item active">
-              <div class="client_container">
-                <div class="client-id">
-                  <div class="img-box">
-                    <img src="images/client.jpg" alt="">
-                  </div>
-                  <div class="client_name">
-                    <div>
-                      <h3>
-                        Muhammed Emin Balcı
-                      </h3>
-                      <p>
-                        Bilgisayar Mühendisi
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="client_detail">
-                  <div class="client_text">
-                    <blockquote>
-                      <p>
-                          Tecrübelerim doğrultusunda farklı insanlarla birlikte çalışma, bir
-                          takmda yer alma fırsatım oldu. İşini severek yapan ve detayları çok
-                          önemseyen biriyim. Yeni şeyler öğrenmeyi, yeteneklerimi geliştirmeyi
-                          çok önemsiyor, bu amaçla insan ilişkilerinin öğreticiliğinden
-                          faydalanmak gerektiğini düşünüyorum. İş yaşamında efektif ve hızlı
-                          olmak konusunda son derece özverili ve hevesli olduğumu,
-                          pozisyonun gerektirdiği sorumluluğu merak ve istekle üzerime almak
-                          istediğimi belirtmek isterim. istekli, özenli ve dikkatli çalışmanın
-                          mutlaka başarı ile sonuçlanacağının bilincindeyim. Eğitim hayatıma
-                          Bilgisayar Mühendisliği Bölümünde 4. sınıfta devam etmekteyim.
-                      </p>
-                      
-                    </blockquote>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="carousel-item ">
-              <div class="client_container">
-                <div class="client-id">
-                  <div class="img-box">
-                    <img src="images/client.jpg" alt="">
-                  </div>
-                  <div class="client_name">
-                    <div>
-                      <h3>
-                        Muhammed Emin BALCI
-                      </h3>
-                      <p>
-                        Bilgisayar Mühendisi
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="client_detail">
-                  <div class="client_text">
-                    <blockquote>
-                      <p>
-                          Tecrübelerim doğrultusunda farklı insanlarla birlikte çalışma, bir
-                          takmda yer alma fırsatım oldu. İşini severek yapan ve detayları çok
-                          önemseyen biriyim. Yeni şeyler öğrenmeyi, yeteneklerimi geliştirmeyi
-                          çok önemsiyor, bu amaçla insan ilişkilerinin öğreticiliğinden
-                          faydalanmak gerektiğini düşünüyorum. İş yaşamında efektif ve hızlı
-                          olmak konusunda son derece özverili ve hevesli olduğumu,
-                          pozisyonun gerektirdiği sorumluluğu merak ve istekle üzerime almak
-                          istediğimi belirtmek isterim. istekli, özenli ve dikkatli çalışmanın
-                          mutlaka başarı ile sonuçlanacağının bilincindeyim. Eğitim hayatıma
-                          Bilgisayar Mühendisliği Bölümünde 4. sınıfta devam etmekteyim.
-                      </p>
-                    </blockquote>
-                  </div>
-                </div>
-              </div>
+
+              <h4>Sertifikalar</h4>
+
+              <ul class="simple-list">
+                <li>
+                  <h5>CyberOps Associate</h5>
+                  <span class="meta">Cisco (Akbank Gençlik Akademisi) • Nisan 2023</span>
+                </li>
+                <li>
+                  <h5>HTML5 ile Web Geliştirme</h5>
+                  <span class="meta">BTK Akademi • Mayıs 2023</span>
+                </li>
+                <li>
+                  <h5>CCNAv7: Ağlara Giriş (ITN)</h5>
+                  <span class="meta">Cisco (Akbank Gençlik Akademisi) • Ocak 2023</span>
+                </li>
+              </ul>
+
+              <a class="detail-btn" href="readmoresertifika.html">Detay</a>
             </div>
           </div>
+
         </div>
 
       </div>
     </section>
-
-
-    <!-- end client section -->
 
   </div>
-  <!-- info section -->
 
+  <!-- İletişim -->
   <section class="info_section layout_padding">
     <div class="footer_contact">
       <div class="heading_container">
-        <h2>
-          İletişime Geçin
-        </h2>
+        <h2>İletişime Geç</h2>
       </div>
+
       <div class="box">
-        <a href="https://www.linkedin.com/in/muhammed-emin-balc%C4%B1-96bb33109/" class="img-box">
-          <img src="images/linkedin_3992560.png" alt="" class="img-1">
-          <img src="images/linkedin_3536505.png" alt="" class="img-2">
+        <a href="https://www.linkedin.com/in/muhammed-emin-balc%C4%B1-96bb33109/" class="img-box" target="_blank"
+          rel="noopener" aria-label="LinkedIn">
+          <img src="images/linkedin_3992560.png" alt="LinkedIn" class="img-1">
+          <img src="images/linkedin_3536505.png" alt="LinkedIn" class="img-2">
         </a>
-        <a href="https://api.whatsapp.com/send?phone=+05380800549" class="img-box">
-          <img src="images/call.png" alt="" class="img-1">
-          <img src="images/call-o.png" alt="" class="img-2">
+
+        <a href="https://api.whatsapp.com/send?phone=+905380800549" class="img-box" target="_blank" rel="noopener"
+          aria-label="WhatsApp">
+          <img src="images/call.png" alt="WhatsApp" class="img-1">
+          <img src="images/call-o.png" alt="WhatsApp" class="img-2">
         </a>
-        <a href="mailto:meminbalci06@gmail.com" class="img-box">
-          <img src="images/envelope.png" alt="" class="img-1">
-          <img src="images/envelope-o.png" alt="" class="img-2">
+
+        <a href="mailto:meminbalci06@gmail.com" class="img-box" aria-label="E-posta">
+          <img src="images/envelope.png" alt="E-posta" class="img-1">
+          <img src="images/envelope-o.png" alt="E-posta" class="img-2">
         </a>
       </div>
     </div>
-
-
   </section>
 
-
-  <!-- end info section -->
-
-  <!-- footer section -->
   <section class="container-fluid footer_section">
-    <p>
-      if you see me running try to keep up
-    </p>
+    <p>© 2026 Muhammed Emin Balcı • Tüm hakları saklıdır.</p>
   </section>
-  <!-- footer section -->
 
   <script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
   <script type="text/javascript" src="js/bootstrap.js"></script>
-
 </body>
 
 </html>
-
-
