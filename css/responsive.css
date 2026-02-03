@@ -3,11 +3,27 @@
 @media (max-width: 992px) {
     .hero_area {
         height: auto;
+        min-height: 100vh;
+    }
+
+    .sub_page .hero_area {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 0;
+    }
+
+    .sub_page .header_section {
+        padding: 0;
+    }
+
+    .sub_page .custom_nav-container {
+        padding: 10px 0 !important;
     }
 
     .slider_section {
         padding-top: 45px;
         padding-bottom: 75px;
+        min-height: auto;
     }
 
     .custom_nav-container .nav_search-btn {
@@ -20,15 +36,205 @@
     }
 
     .slider_section .carousel-indicators {
-
         height: 100%;
+    }
+
+    .slider_section .detail-box {
+        padding: 20px 15px;
+    }
+
+    .slider_section .detail-box h1 {
+        font-size: 32px;
+        line-height: 1.3;
+    }
+
+    .slider_section .detail-box p {
+        font-size: 15px;
+    }
+
+    .slider_section .detail-box .btn-box {
+        margin-top: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .slider_section .detail-box .btn-box a {
+        padding: 10px 35px;
+        font-size: 14px;
+        width: auto;
+        min-width: 140px;
+    }
+
+    .navbar-brand {
+        display: flex !important;
+        align-items: center;
+    }
+
+    .navbar-brand span {
+        font-size: 18px;
+        white-space: nowrap;
+        overflow: visible;
+    }
+
+    .navbar-brand img {
+        width: 18px;
+        margin-right: 4px;
+    }
+
+    .sub_page .navbar-brand span {
+        font-size: 16px;
+    }
+
+    .sub_page .navbar-brand img {
+        width: 16px;
+        margin-right: 4px;
+    }
+
+    .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .contact-links a {
+        margin-right: 0;
+        min-width: 140px;
+        width: auto;
+    }
+
+    .about_section {
+        padding: 50px 0;
+    }
+
+    .about_section .container {
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .about_section .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .about_section .col-md-6 {
+        padding-left: 15px;
+        padding-right: 15px;
+        max-width: 100%;
+    }
+
+    .about_section .detail-box {
+        padding: 0 15px;
+        max-width: 100%;
+    }
+
+    .about_section .img-box {
+        margin-top: 30px;
+    }
+
+    .about_section .img-box img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .info_section {
+        display: flex !important;
+        justify-content: center;
+        padding: 40px 0;
+    }
+
+    .info_section .footer_contact {
+        width: 100% !important;
+        max-width: 400px;
+        padding: 0 15px;
+    }
+
+    .info_section .footer_contact .box {
+        display: flex !important;
+        justify-content: center !important;
+        flex-wrap: wrap;
+        padding: 30px 15px 0 15px;
+        gap: 15px;
+    }
+
+    .info_section .footer_contact .box .img-box {
+        display: inline-block !important;
+        width: auto;
+        height: auto;
+    }
+
+    .info_section .footer_contact .box .img-box img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .header_section .container,
+    .header_section .container-fluid {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .custom_nav-container {
+        padding: 12px 0;
+    }
+
+    .sub_page .custom_nav-container {
+        padding: 8px 0 !important;
     }
 }
 
 @media (max-width: 768px) {
+    .sub_page .hero_area {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 0;
+    }
+
+    .sub_page .header_section {
+        padding: 0;
+    }
+
+    .sub_page .custom_nav-container {
+        padding: 8px 0 !important;
+    }
+
+    .slider_section {
+        padding-top: 30px;
+        padding-bottom: 50px;
+        min-height: auto;
+    }
 
     .slider_section .detail-box {
         text-align: center;
+        padding: 20px 15px;
+    }
+
+    .slider_section .detail-box h1 {
+        font-size: 28px;
+        line-height: 1.3;
+    }
+
+    .slider_section .detail-box p {
+        font-size: 14px;
+        margin-top: 15px;
+    }
+
+    .slider_section .detail-box .btn-box {
+        margin-top: 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .slider_section .detail-box .btn-box a {
+        padding: 10px 30px;
+        font-size: 14px;
+        width: auto;
+        min-width: 150px;
     }
 
     .slider_section .carousel-indicators {
@@ -36,24 +242,86 @@
     }
 
     .slider_section .custom_carousel-control {
-
         display: none;
+    }
+
+    .about_section {
+        padding: 40px 0;
+    }
+
+    .about_section .container {
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .about_section .col-md-6 {
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
     }
 
     .about_section .img-box {
         margin-top: 35px;
     }
 
+    .about_section .img-box img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .about_section .detail-box {
+        text-align: center;
+        padding: 0 10px;
+        max-width: 100%;
+    }
+
+    .info_section {
+        display: flex !important;
+        justify-content: center;
+        padding: 35px 0;
+    }
+
+    .info_section .footer_contact {
+        width: 100% !important;
+        max-width: 350px;
+        padding: 0 15px;
+    }
+
+    .info_section .footer_contact .box {
+        display: flex !important;
+        justify-content: center !important;
+        flex-wrap: wrap;
+        padding: 25px 15px 0 15px;
+        gap: 15px;
+    }
+
+    .info_section .footer_contact .box .img-box {
+        display: inline-block !important;
+        width: auto;
+        height: auto;
+    }
+
+    .info_section .footer_contact .box .img-box img {
+        width: 40px;
+        height: 40px;
+    }
+
     .service_section .box {
         width: 100%;
     }
 
+    .contact_section .contact_form .top_input {
+        flex-direction: column;
+    }
+
+    .contact_section .contact_form .top_input input {
+        width: 100%;
+    }
 
     .quote_section .box {
-
         flex-direction: column;
         text-align: center;
-
     }
 
     .client_section .box {
@@ -63,13 +331,321 @@
     .client_section .client_container {
         width: 100%;
     }
+
+    .navbar-brand span {
+        font-size: 18px;
+    }
+
+    .header_section .container-fluid {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .contact-links a {
+        margin-right: 0;
+        min-width: 140px;
+    }
 }
 
-@media (max-width: 576px) {}
+@media (max-width: 576px) {
+    .hero_area {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .sub_page .hero_area {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 0;
+    }
+
+    .sub_page .header_section {
+        padding: 0;
+    }
+
+    .sub_page .custom_nav-container {
+        padding: 6px 0 !important;
+    }
+
+    .slider_section {
+        padding-top: 20px;
+        padding-bottom: 40px;
+        height: auto;
+    }
+
+    .slider_section .detail-box {
+        padding: 15px 10px;
+    }
+
+    .slider_section .detail-box h1 {
+        font-size: 24px;
+        line-height: 1.2;
+    }
+
+    .slider_section .detail-box p {
+        font-size: 13px;
+        margin-top: 12px;
+    }
+
+    .slider_section .detail-box .btn-box {
+        margin-top: 20px;
+        gap: 8px;
+    }
+
+    .slider_section .detail-box .btn-box a {
+        padding: 8px 25px;
+        font-size: 13px;
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .about_section {
+        padding: 40px 0;
+    }
+
+    .about_section {
+        padding: 35px 0;
+    }
+
+    .about_section .container {
+        max-width: 100%;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .about_section .col-md-6 {
+        max-width: 100%;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .about_section .detail-box {
+        padding: 0 10px;
+        max-width: 100%;
+    }
+
+    .about_section .detail-box h2 {
+        font-size: 24px;
+    }
+
+    .about_section .detail-box p {
+        font-size: 14px;
+    }
+
+    .about_section .detail-box a {
+        padding: 8px 25px;
+        font-size: 13px;
+    }
+
+    .about_section .img-box {
+        margin-top: 25px;
+    }
+
+    .about_section .img-box img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .info_section {
+        display: flex !important;
+        justify-content: center;
+        padding: 30px 0;
+    }
+
+    .info_section .footer_contact {
+        width: 100% !important;
+        max-width: 320px;
+        padding: 0 10px;
+    }
+
+    .info_section .footer_contact .box {
+        display: flex !important;
+        justify-content: center !important;
+        flex-wrap: wrap;
+        padding: 20px 10px 0 10px;
+        gap: 12px;
+    }
+
+    .info_section .footer_contact .box .img-box {
+        display: inline-block !important;
+        width: auto;
+        height: auto;
+    }
+
+    .info_section .footer_contact .box .img-box img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .service_section .heading_container h2 {
+        font-size: 24px;
+    }
+
+    .service_section .box h4 {
+        font-size: 18px;
+    }
+
+    .service_section .box .simple-list h5 {
+        font-size: 15px;
+    }
+
+    .service_section .box .simple-list .meta {
+        font-size: 13px;
+    }
+
+    .service_section .box .detail-btn {
+        padding: 6px 20px;
+        font-size: 12px;
+    }
+
+    .contact_section .contact_form {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .contact_section .contact_form input {
+        font-size: 14px;
+        padding-left: 12px;
+    }
+
+    .contact_section .contact_form button {
+        padding: 8px 30px;
+        font-size: 13px;
+        width: 100%;
+    }
+
+    .info_section .footer_contact {
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .info_section .footer_contact .box {
+        padding: 25px 15px 0 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar-brand span {
+        font-size: 16px;
+    }
+
+    .custom_nav-container {
+        padding: 10px 0;
+    }
+
+    .layout_padding {
+        padding: 40px 0;
+    }
+
+    .layout_padding2 {
+        padding: 30px 0;
+    }
+
+    .contact-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .contact-links a {
+        width: 100%;
+        max-width: 200px;
+        text-align: center;
+        margin-right: 0;
+    }
+}
 
 @media (max-width: 480px) {
+    .sub_page .hero_area {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 0;
+    }
+
+    .sub_page .header_section {
+        padding: 0;
+    }
+
+    .sub_page .custom_nav-container {
+        padding: 5px 0 !important;
+    }
+
+    .slider_section .detail-box h1 {
+        font-size: 20px;
+    }
+
+    .slider_section .detail-box .btn-box a {
+        padding: 8px 20px;
+        font-size: 12px;
+        max-width: 180px;
+    }
+
+    .about_section .container {
+        max-width: 100%;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .about_section .col-md-6 {
+        max-width: 100%;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .about_section .detail-box {
+        padding: 0 8px;
+        max-width: 100%;
+    }
+
+    .about_section .detail-box h2 {
+        font-size: 22px;
+    }
+
     .info_section .footer_contact {
-        width: 315px;
+        width: 100% !important;
+        max-width: 280px;
+        padding: 0 8px;
+    }
+
+    .info_section .footer_contact .box {
+        padding: 18px 8px 0 8px;
+        gap: 10px;
+    }
+
+    .info_section .footer_contact .box .img-box img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .service_section .heading_container h2 {
+        font-size: 22px;
+    }
+
+    .info_section .footer_contact {
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    .info_section .footer_contact .box {
+        padding: 20px 10px 0 10px;
+        gap: 12px;
+    }
+
+    .navbar-brand span {
+        font-size: 14px;
+    }
+
+    .navbar-brand img {
+        width: 18px;
     }
 }
 
