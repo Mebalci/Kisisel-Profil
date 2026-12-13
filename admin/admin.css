@@ -1,0 +1,277 @@
+body {
+  background: radial-gradient(ellipse at 15% 0, #13284e 0, transparent 56%), #060e20;
+  min-height: 100svh;
+}
+header,
+.buttons,
+.brand,
+.heading,
+.backup,
+.row-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  justify-content: space-between;
+  background: #071126f2;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--rule);
+  padding: 18px max(5vw, (100vw - 1220px)/2);
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.13rem;
+  letter-spacing: -0.03em;
+}
+main {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: clamp(25px, 6vw, 100px);
+  max-width: min(1220px, 90%);
+  margin: 48px auto 0;
+  align-items: start;
+  padding-bottom: 80px;
+}
+aside {
+  position: sticky;
+  top: 110px;
+}
+.thumb {
+  aspect-ratio: 2.35;
+  background: url(../assets/ankara-small.webp) center/cover;
+  border-radius: 13px;
+  margin-bottom: 18px;
+}
+.heading {
+  justify-content: space-between;
+}
+h1 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  margin: 0;
+  letter-spacing: -0.05em;
+}
+#sections {
+  display: grid;
+  gap: 4px;
+}
+#sections button {
+  padding: 11px 17px;
+  justify-content: space-between;
+  border-radius: 10px;
+  color: #cfd8ed;
+}
+#sections button[aria-current] {
+  background: #d1dcff16;
+  color: var(--warm);
+  font-weight: bold;
+}
+#sections small {
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+#sections button:hover,
+.backup button:hover,
+.row-tools button:hover {
+  color: var(--warm);
+}
+.backup {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+  margin-top: 20px;
+  padding: 20px 8px;
+  gap: 16px;
+  color: var(--mute);
+  font-size: 0.875rem;
+}
+#hint {
+  color: var(--mute);
+  margin-block: 12px 4px;
+}
+#status {
+  color: var(--warm);
+  font-size: 0.87rem;
+  min-height: 28px;
+}
+#edit {
+  margin-top: 18px;
+  display: grid;
+  gap: 16px;
+}
+.panel,
+.editor {
+  border-radius: 16px;
+  background: #0f1d35;
+  border: 1px solid var(--rule);
+}
+.panel[open] summary {
+  border-bottom: 1px solid var(--rule);
+}
+summary {
+  border: 0;
+  justify-content: space-between;
+  padding: 20px 24px;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+summary::after {
+  content: '+';
+  font-size: 1.2rem;
+  color: var(--warm);
+}
+.panel[open] summary::after {
+  content: '−';
+}
+.editor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 26px;
+}
+.panel .editor {
+  border: 0;
+}
+label {
+  display: grid;
+  gap: 7px;
+  font-size: 0.91rem;
+  color: #dce6f6;
+  font-weight: bold;
+  min-width: 0;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  color: #fff;
+  font:
+    400 1rem/1.5 Manrope,
+    Arial,
+    sans-serif;
+  background: #091429;
+  border: 1px solid #94add343;
+  border-radius: 9px;
+  padding: 11px 13px;
+  outline: none;
+  min-width: 0;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--warm);
+  outline: 1px solid var(--warm);
+  outline-offset: 0;
+}
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+select {
+  appearance: none;
+  background: #091429 url(select.svg) right 14px center/15px no-repeat;
+  padding-right: 40px;
+}
+.wide,
+.row-tools {
+  grid-column: 1/-1;
+}
+.row-tools {
+  font-size: 0.91rem;
+  gap: 20px;
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+}
+.row-tools button:last-child {
+  margin-left: auto;
+  color: #ffac9a;
+}
+.pill.warm,
+.pill {
+  min-height: 43px;
+  padding-inline: 20px;
+  font-size: 0.9rem;
+}
+dialog h2 {
+  font-size: 1.7rem;
+  margin-top: 0;
+}
+dialog .buttons {
+  margin-top: 25px;
+  justify-content: flex-end;
+}
+dialog p {
+  margin: 12px 0;
+  color: var(--mute);
+}
+dialog a,
+#error {
+  color: var(--warm);
+}
+dialog a {
+  text-decoration: underline;
+}
+#token {
+  margin: 0;
+}
+@media (max-width: 850px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    margin-top: 18px;
+    gap: 15px;
+  }
+  section,
+  aside {
+    width: 100%;
+  }
+  header {
+    padding-block: 12px;
+  }
+  aside {
+    position: static;
+  }
+  .thumb {
+    display: none;
+  }
+  #sections {
+    display: flex;
+    overflow-x: auto;
+    padding-block: 5px;
+    scrollbar-width: thin;
+    white-space: nowrap;
+  }
+  #sections button {
+    padding: 9px 10px;
+    font-size: 0.9rem;
+  }
+  .backup {
+    margin: 7px 0 0;
+    padding: 12px 0;
+  }
+  .editor {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 14px;
+  }
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  summary {
+    padding: 15px;
+  }
+  .pill.warm,
+  .pill {
+    min-height: 40px;
+    padding-inline: 14px;
+    font-size: 0.84rem;
+  }
+  .row-tools,
+  .backup {
+    gap: 12px;
+    font-size: 0.82rem;
+  }
+}

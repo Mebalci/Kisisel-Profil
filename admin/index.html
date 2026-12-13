@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Portfolyo yönetimi · Muhammed Emin Balcı</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../assets/main.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../" class="brand"><img src="../assets/mark.svg" width="37" alt="" />Portfolyo yönetimi</a>
+      <div class="buttons">
+        <button class="pill" id="preview">Önizle</button>
+        <button class="pill warm" id="publish">Yayınla</button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="thumb"></div>
+        <div id="sections" aria-label="İçerik bölümleri"></div>
+        <div class="backup">
+          <button id="export">Yedek indir</button>
+          <button id="import">Yedek yükle</button>
+          <input type="file" id="file" accept=".json,application/json" hidden />
+          <button id="reset">Taslağı sıfırla</button>
+        </div>
+      </aside>
+      <section>
+        <div class="heading">
+          <h1>Profil</h1>
+          <button class="pill" id="add" hidden>+ Kayıt ekle</button>
+        </div>
+        <p id="hint"></p>
+        <p id="status" role="status">İçerik yükleniyor…</p>
+        <div id="edit"></div>
+      </section>
+    </main>
+    <dialog id="confirm" aria-labelledby="question">
+      <div class="dialog-copy">
+        <h2 id="question">Emin misin?</h2>
+        <p id="description"></p>
+        <div class="buttons">
+          <button class="pill" data-close>Vazgeç</button><button class="pill warm" id="yes">Onayla</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="send" aria-labelledby="send-title">
+      <div class="dialog-copy">
+        <h2 id="send-title">Yayınlama</h2>
+        <div id="sandbox" hidden>
+          <p>
+            Önizleme sürümündesin. Değişikliklerin bu tarayıcıda saklanır. Buradan canlı siteye yazılamaz.
+          </p>
+          <p>
+            Taslağı daha sonra kullanmak için yedek indir. Yeni site yayına alındığında yönetim panelinden bu
+            yedeği yükleyebilirsin.
+          </p>
+        </div>
+        <div id="live" hidden>
+          <p>
+            Bu işlem yalnızca Mebalci/Kisisel-Profil deposunun main dalındaki profil.json dosyasını günceller.
+            İçerik herkese açık olur.
+          </p>
+          <p>
+            GitHub’da yalnızca bu depoya <strong>Contents · Read and write</strong> yetkisi olan kısa süreli
+            bir
+            <a
+              href="https://github.com/settings/personal-access-tokens/new"
+              target="_blank"
+              rel="noopener noreferrer"
+              >erişim anahtarı oluştur</a
+            >. Anahtar yalnızca GitHub API’ye gönderilir ve kaydedilmez.
+          </p>
+          <label
+            >GitHub erişim anahtarı<input
+              id="token"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="github_pat_…"
+          /></label>
+          <p id="error" role="alert"></p>
+        </div>
+        <div class="buttons">
+          <button class="pill" data-close>Kapat</button
+          ><button class="pill warm" id="commit">GitHub’a gönder</button>
+        </div>
+      </div>
+    </dialog>
+    <div class="toast" role="alert"></div>
+  </body>
+</html>

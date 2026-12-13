@@ -1,0 +1,307 @@
+import {
+  esc,
+  fields,
+  sections,
+  covers,
+  maxLength,
+  loadProfile,
+  validate,
+  draftKey,
+} from '../assets/model.js';
+import { production, publish } from './publish.js';
+
+const $ = (s) => document.querySelector(s);
+const live = production(location) && window.top === window.self;
+const hints = {
+  profile: 'Bu alanlar site ve indirilebilir özgeçmiş için birlikte kullanılır.',
+  projects: 'İlk üç proje görselli olarak öne çıkar. Diğerleri aynı bölümde listelenir.',
+  chapters: 'Yılları eskiden yeniye sırala. Bugün ekranı profilden otomatik oluşturulur.',
+  experience: 'En güncel deneyim en üstte olsun.',
+};
+let current = 'profile',
+  data,
+  base,
+  source,
+  notice;
+function warn(message) {
+  clearTimeout(notice);
+  $('.toast').textContent = message;
+  notice = setTimeout(() => ($('.toast').textContent = ''), 5200);
+}
+function save() {
+  try {
+    localStorage.setItem(draftKey, JSON.stringify({ base, data }));
+    $('#status').textContent = 'Taslak bu cihazda kaydedildi · ' + new Date().toLocaleTimeString('tr-TR');
+    return true;
+  } catch {
+    $('#status').textContent = 'Kayıt yapılamadı. Taslağını yedekle.';
+    return false;
+  }
+}
+function confirmChange(title, description, action) {
+  $('#question').textContent = title;
+  $('#description').textContent = description;
+  $('#yes').onclick = () => {
+    $('#confirm').close();
+    action();
+  };
+  $('#confirm').showModal();
+}
+function editField(row, key, label, index) {
+  const val = esc(row[key]);
+  const area = ['text', 'intro', 'focus', 'summary', 'detail', 'contact', 'items'].includes(key);
+  const wide = area || ['link', 'tags', 'place'].includes(key);
+  const attrs =
+    ' data-key="' + key + '" data-index="' + index + '" maxlength="' + maxLength(current, key) + '"';
+  let input;
+  if (area) input = '<textarea rows="' + (val.length > 150 ? 5 : 3) + '"' + attrs + '>' + val + '</textarea>';
+  else if (key === 'image')
+    input =
+      '<select' +
+      attrs +
+      '>' +
+      Object.entries(covers)
+        .map(
+          ([id, title]) =>
+            '<option value="' + id + '" ' + (val === id ? 'selected' : '') + '>' + title + '</option>',
+        )
+        .join('') +
+      '</select>';
+  else
+    input =
+      '<input' +
+      attrs +
+      ' value="' +
+      val +
+      '" type="' +
+      (['link', 'github', 'linkedin'].includes(key) ? 'url' : key === 'email' ? 'email' : 'text') +
+      '">';
+  return '<label class="' + (wide ? 'wide' : '') + '">' + label + input + '</label>';
+}
+function rowTitle(row, index) {
+  return [row.year, row.title || 'Yeni kayıt', row.place].filter(Boolean).join(' · ');
+}
+function render(open = 0) {
+  const single = current === 'profile';
+  $('#sections').innerHTML = Object.entries(sections)
+    .map(
+      ([key, title]) =>
+        '<button data-section="' +
+        key +
+        '" ' +
+        (current === key ? 'aria-current="true"' : '') +
+        '>' +
+        title +
+        (key === 'profile' ? '' : '<small>' + data[key].length + '</small>') +
+        '</button>',
+    )
+    .join('');
+  document
+    .querySelector('[aria-current]')
+    .scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'instant' });
+  $('h1').textContent = sections[current];
+  $('#add').hidden = single;
+  $('#hint').textContent = hints[current] || 'Kayıtları düzenle veya görünmesini istediğin sıraya taşı.';
+  const list = single ? [data.profile] : data[current];
+  $('#edit').innerHTML = list
+    .map((row, i) => {
+      const inputs = Object.entries(fields[current])
+        .map(([key, label]) => editField(row, key, label, i))
+        .join('');
+      if (single) return '<div class="editor">' + inputs + '</div>';
+      return (
+        '<details class="panel" ' +
+        (open === i ? 'open' : '') +
+        '><summary>' +
+        esc(rowTitle(row, i)) +
+        '</summary><div class="editor">' +
+        inputs +
+        '<div class="row-tools" data-index="' +
+        i +
+        '">' +
+        (i > 0 ? '<button data-action="up">Yukarı taşı</button>' : '') +
+        (i < list.length - 1 ? '<button data-action="down">Aşağı taşı</button>' : '') +
+        (list.length > 1 ? '<button data-action="delete">Sil</button>' : '') +
+        '</div></div></details>'
+      );
+    })
+    .join('');
+}
+function reveal(i) {
+  render(i);
+  document.querySelector('.panel[open]').scrollIntoView({ block: 'center' });
+  save();
+}
+function bind() {
+  $('#sections').onclick = (e) => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    current = button.dataset.section;
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+  $('#edit').oninput = (e) => {
+    const { index, key } = e.target.dataset;
+    if (!key) return;
+    const row = current === 'profile' ? data.profile : data[current][index];
+    row[key] = e.target.value;
+    const summary = e.target.closest('details')?.querySelector('summary');
+    if (summary) summary.textContent = rowTitle(row, index);
+    save();
+  };
+  $('#edit').onclick = (e) => {
+    const action = e.target.dataset.action;
+    if (!action) return;
+    const list = data[current];
+    const i = Number(e.target.parentElement.dataset.index);
+    if (action === 'delete')
+      confirmChange('Kayıt silinsin mi?', rowTitle(list[i], i), () => {
+        list.splice(i, 1);
+        reveal(Math.max(i - 1, 0));
+      });
+    else {
+      const j = i + (action === 'up' ? -1 : 1);
+      [list[i], list[j]] = [list[j], list[i]];
+      reveal(j);
+    }
+  };
+  $('#add').onclick = () => {
+    const list = data[current];
+    if (list.length >= (current === 'chapters' ? 15 : 50))
+      return warn('Bu bölümdeki kayıt sınırına ulaştın.');
+    list.push(Object.fromEntries(Object.keys(fields[current]).map((k) => [k, k === 'image' ? 'code' : ''])));
+    reveal(list.length - 1);
+    $('.panel[open] input').focus({ preventScroll: true });
+  };
+  $('#preview').onclick = () => {
+    try {
+      validate(data);
+      if (save()) window.open('../?taslak=1', '_blank', 'noopener');
+    } catch (err) {
+      warn(err.message);
+    }
+  };
+  $('#reset').onclick = () =>
+    confirmChange(
+      'Taslak sıfırlansın mı?',
+      'Bu cihazdaki düzenlemelerin yerine sitede kayıtlı içerik gelecek.',
+      async () => {
+        try {
+          source = await loadProfile();
+          base = source;
+          data = structuredClone(source);
+          localStorage.removeItem(draftKey);
+          render();
+          $('#status').textContent = 'Sitedeki içerik geri yüklendi.';
+        } catch {
+          warn('Sitedeki içerik alınamadı.');
+        }
+      },
+    );
+  $('#export').onclick = () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(
+      new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }),
+    );
+    link.download = 'profil.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+  };
+  $('#import').onclick = () => $('#file').click();
+  $('#file').onchange = async (e) => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    try {
+      if (f.size > 512000) throw Error('Yedek dosyası çok büyük.');
+      const incoming = validate(JSON.parse(await f.text()));
+      confirmChange('Yedek yüklensin mi?', 'Mevcut taslağın yerine bu dosya kullanılacak.', () => {
+        data = incoming;
+        base = source;
+        render();
+        save();
+      });
+    } catch (err) {
+      warn(err instanceof SyntaxError ? 'Geçerli bir JSON dosyası seç.' : err.message);
+    }
+  };
+  for (const close of document.querySelectorAll('[data-close]'))
+    close.onclick = () => close.closest('dialog').close();
+  $('#publish').onclick = () => {
+    try {
+      validate(data);
+    } catch (err) {
+      warn(err.message);
+      return;
+    }
+    $('#sandbox').hidden = live;
+    $('#live').hidden = !live;
+    $('#commit').textContent = live ? 'GitHub’a gönder' : 'Yedek indir';
+    $('#error').textContent = '';
+    $('#send').showModal();
+  };
+  $('#send').onclose = () => {
+    $('#token').value = '';
+  };
+  $('#commit').onclick = async () => {
+    if (!live) {
+      $('#export').click();
+      $('#send').close();
+      return;
+    }
+    const token = $('#token').value.trim();
+    $('#token').value = '';
+    $('#commit').disabled = true;
+    $('#error').textContent = 'GitHub sürümü kontrol ediliyor…';
+    const submitted = structuredClone(data);
+    try {
+      const hash = await publish(token, base, submitted);
+      source = base = submitted;
+      save();
+      $('#status').textContent =
+        'GitHub’a kaydedildi · ' + hash.slice(0, 7) + ' · Yayın güncellemesi birkaç dakika sürebilir.';
+      $('#send').close();
+    } catch (err) {
+      const msg =
+        err instanceof TypeError
+          ? 'Bağlantı kesildi. Tekrar göndermeden önce GitHub’daki sürümü kontrol et.'
+          : err.message;
+      $('#error').textContent = msg;
+      if (!$('#send').open) warn(msg);
+    } finally {
+      $('#commit').disabled = false;
+    }
+  };
+}
+async function start() {
+  source = await loadProfile();
+  base = source;
+  data = structuredClone(source);
+  $('#status').textContent = live
+    ? 'Güncellemeler önce bu cihazda saklanır.'
+    : 'Özel önizleme · Canlı siteye yazılmaz.';
+  try {
+    const saved = JSON.parse(localStorage.getItem(draftKey));
+    if (saved?.data && saved?.base) {
+      validate(saved.base);
+      if (
+        Object.keys(fields).some((key) =>
+          key === 'profile' ? !saved.data.profile : !Array.isArray(saved.data[key]),
+        )
+      )
+        throw Error();
+      data = saved.data;
+      base = saved.base;
+      $('#status').textContent =
+        JSON.stringify(base) === JSON.stringify(source)
+          ? 'Bu cihazdaki taslak geri yüklendi.'
+          : 'Sitede farklı bir sürüm var. Önce taslağını yedekle.';
+    }
+  } catch {
+    warn('Eski taslak okunamadı. Sitenin içeriği açıldı.');
+  }
+  if (!live) $('#publish').textContent = 'Yayın seçenekleri';
+  bind();
+  render();
+}
+start().catch(() => ($('#status').textContent = 'Panel açılamadı. Sayfayı yenileyip tekrar dene.'));

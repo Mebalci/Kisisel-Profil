@@ -1,489 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-
-<head>
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <meta name="google-site-verification" content="LWJYYbqD37i2WcYpCKUhuafECamUd_M9YCRwsS-lMoQ" />
-
-  <meta name="description" content="Muhammed Emin Balcı kişisel web sitesi. Junior .NET Developer / Backend Developer odaklı portföy ve projeler." />
-  <meta name="author" content="Muhammed Emin Balcı" />
-  <meta name="keywords"
-    content="Muhammed Emin Balcı, bilgisayar mühendisi, yazılım geliştirici, junior .NET developer, backend developer, C#, ASP.NET Core, Web API, PostgreSQL, Ankara, Türkiye, portföy" />
-
-  <title>Muhammed Emin Balcı | Junior .NET Developer</title>
-
-  <link rel="stylesheet" type="text/css"
-    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.1.3/assets/owl.carousel.min.css" />
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
-  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
-  <link href="https://fonts.googleapis.com/css?family=Poppins:400,600,700&display=swap" rel="stylesheet">
-
-  <link href="css/style.css" rel="stylesheet" />
-  <link href="css/responsive.css" rel="stylesheet" />
-
-  <style>
-    .project-card {
-      padding: 14px;
-      border-radius: 12px;
-      margin: 12px 0;
-      border: 1px solid rgba(0, 0, 0, .12);
-      background: rgba(255, 255, 255, .85);
-    }
-
-    .project-card h3 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .project-card p {
-      margin: 0 0 10px;
-      opacity: .9;
-    }
-
-    .project-card a {
-      margin-right: 10px;
-      font-weight: 600;
-    }
-
-    .contact-links a {
-      display: inline-block;
-      margin-right: 10px;
-    }
-
-    .simple-list {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    .simple-list li {
-      margin-bottom: 10px;
-    }
-
-    .box {
-      margin-bottom: 30px;
-    }
-
-    /* === Bootstrap row'u ASLA bozma: display:flex verme! === */
-
-    /* Kutuları şeffaf yap (beyaz kutu yok) */
-    .service_section .box {
-      width: 100%;
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-      margin: 15px 0 35px !important;
-      display: block !important;
-      text-align: left !important;
-      align-items: initial !important;
-    }
-
-    .service_section .box .img-box {
-      margin: 0 0 10px;
-    }
-
-    .service_section .box h4 {
-      margin: 10px 0 14px;
-      font-weight: 700;
-    }
-
-    /* Liste düzeni */
-    .simple-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .simple-list li {
-      margin-bottom: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(0, 0, 0, .12);
-    }
-
-    .simple-list li:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .simple-list h5 {
-      margin: 0 0 4px;
-      font-weight: 700;
-      font-size: 16px;
-    }
-
-    .simple-list .meta {
-      display: block;
-      opacity: .85;
-      font-size: .95rem;
-      line-height: 1.4;
-    }
-
-    /* Liste içindeki linkler "etiket gibi" ama kutusuz */
-    .simple-list a {
-      display: inline-block;
-      margin-top: 6px;
-      margin-right: 12px;
-      color: #e93f1a;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .simple-list a:hover {
-      text-decoration: underline;
-    }
-
-    /* Detay butonu */
-    .service_section .box .detail-btn {
-      display: inline-block;
-      padding: 6px 22px;
-      border: 1px solid #e93f1a;
-      color: #e93f1a;
-      text-transform: uppercase;
-      margin-top: 14px;
-      background: transparent;
-    }
-
-    .service_section .box .detail-btn:hover {
-      background: #e93f1a;
-      color: #fff;
-    }
-
-    /* === Aynı hizada başlasın: satırdaki kolonları stretch yap === */
-    .row.align-items-stretch {
-      align-items: stretch;
-    }
-
-    .service_section .box .img-box{
-      height: 56px;                 /* hepsi aynı yükseklik */
-      display: flex;
-      align-items: center;          /* dikey ortala */
-      justify-content: flex-start;  /* solda dursun */
-      margin: 0 0 10px 0 !important;
-    }
-
-    .service_section .box .img-box img{
-      max-height: 44px;             /* ikonları eşitle */
-      width: auto;
-      display: block;
-    }
-
-    /* Sağdaki kutuların da sola hizalı görünmesi (bazı classlar kalmışsa diye) */
-    .service_section .box{
-      text-align: left !important;
-    }
-
-    /* Mobilde biraz nefes */
-    @media (max-width: 767px) {
-      .service_section .box {
-        margin-bottom: 25px !important;
-      }
-    }
-
-  </style>
-</head>
-
-<body>
-  <div class="hero_area">
-
-    <header class="header_section">
-      <div class="container">
-        <nav class="navbar navbar-expand-lg custom_nav-container pt-3">
-          <a class="navbar-brand mr-5" href="index.html">
-            <img src="images/logo.png" alt="Logo">
-            <span>Muhammed Emin Balcı</span>
-          </a>
-
-          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Menüyü Aç/Kapat">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <div class="d-flex ml-auto flex-column flex-lg-row align-items-center">
-              <ul class="navbar-nav">
-                <li class="nav-item active">
-                  <a class="nav-link" href="index.html">Ana Sayfa</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="about.html">Hakkımda</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="service.html">Bilgiler</a>
-                </li>
-              </ul>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#060e22" />
+    <title>Muhammed Emin Balcı · Bilgisayar Mühendisi</title>
+    <meta
+      name="description"
+      content="Ankara’da bilgisayar mühendisi Muhammed Emin Balcı’nın mesleki yolculuğu, web, harita ve e-ticaret projeleri ve özgeçmişi."
+    />
+    <link rel="canonical" href="https://mebalci.github.io/Kisisel-Profil/" />
+    <meta property="og:title" content="Muhammed Emin Balcı · Bilgisayar Mühendisi" />
+    <meta
+      property="og:description"
+      content="Elektronik haberleşmeden yazılıma uzanan yolculuğum ve seçili projelerim."
+    />
+    <meta property="og:image" content="https://mebalci.github.io/Kisisel-Profil/assets/ankara.webp" />
+    <meta property="og:locale" content="tr_TR" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/Manrope_700Bold.woff" as="font" crossorigin />
+    <link rel="stylesheet" href="assets/main.css" />
+    <link rel="modulepreload" href="assets/model.js" />
+    <script type="module" src="assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#hakkimda">Özgeçmişe geç</a>
+    <main>
+      <section id="giris" class="hero" aria-label="Tanıtım ve zaman çizelgesi">
+        <div class="landscape" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/ankara-small.webp" />
+            <img src="assets/ankara.webp" width="1672" height="941" fetchpriority="high" alt="" />
+          </picture>
+          <div class="sky"></div>
+          <div class="shade"></div>
+        </div>
+        <header class="wrap topbar">
+          <a class="logo" href="#giris" aria-label="Ana sayfa"
+            ><img src="assets/mark.svg" width="50" height="40" alt=""
+          /></a>
+          <nav aria-label="Ana menü" id="nav">
+            <a href="#giris" aria-current="page">Ana sayfa</a>
+            <a href="#hakkimda">Hakkımda</a>
+            <a href="#projeler">Projeler</a>
+            <a href="#iletisim">İletişim</a>
+          </nav>
+          <div class="tools">
+            <button
+              id="audio"
+              class="circle"
+              aria-label="Ortam sesi"
+              aria-pressed="false"
+              title="Ortam sesini aç"
+            >
+              <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </button>
+            <button class="pill download" data-cv><span data-icon="download"></span>CV İndir</button>
+            <button id="menu" class="circle" aria-controls="nav" aria-expanded="false" aria-label="Menü">
+              <span data-icon="menu"></span>
+            </button>
+          </div>
+        </header>
+        <div class="wrap stage">
+          <div class="story">
+            <div id="scene" aria-live="polite" aria-atomic="true">
+              <div class="eyebrow">Merhaba, ben</div>
+              <h1>Muhammed<br />Emin Balcı<span class="accent">.</span></h1>
+              <p class="roles">Bilgisayar Mühendisi <b>&amp;</b> Full-Stack Developer</p>
+            </div>
+            <div class="actions">
+              <button class="pill warm" id="play"><span data-icon="play"></span>Hikâyemi oynat</button>
+              <div class="socials"></div>
             </div>
           </div>
-        </nav>
-      </div>
-    </header>
-
-    <!-- Slider -->
-    <section class="slider_section position-relative">
-      <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-
-        <ol class="carousel-indicators">
-          <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active">01</li>
-        </ol>
-
-        <div class="carousel-inner">
-
-          <div class="carousel-item active">
-            <div class="container">
-              <div class="row">
-                <div class="col-md-7">
-                  <div class="detail-box">
-                    <div>
-                      <h1>
-                        Merhaba! <br>
-                        <span>
-                          Muhammed Emin Balcı <br>
-                          Junior .NET Developer
-                        </span>
-                      </h1>
-
-                      <p>
-                        .NET / C# ile backend geliştirme, REST API, veritabanı tasarımı üzerine çalışıyorum.
-                      </p>
-
-                      <div class="btn-box contact-links">
-                        <a href="mailto:meminbalci06@gmail.com" class="btn-1">E-posta</a>
-                        <a href="https://www.linkedin.com/in/muhammed-emin-balc%C4%B1-96bb33109/" class="btn-1"
-                          target="_blank" rel="noopener">LinkedIn</a>
-                        <a href="https://github.com/Mebalci" class="btn-1" target="_blank" rel="noopener">GitHub</a>
-                      </div>
-
-                    </div>
-                  </div>
-                </div>
-              </div>
+        </div>
+        <div class="wrap console">
+          <div class="location">
+            <span data-icon="pin"></span><span id="city">Ankara, Türkiye</span><i></i><time id="clock"></time>
+          </div>
+          <div class="transport">
+            <div id="timeline" aria-label="Zaman çizelgesi" role="group"></div>
+            <div class="steps">
+              <button class="circle" id="prev" aria-label="Önceki dönem">
+                <span data-icon="prev"></span>
+              </button>
+              <button class="circle" id="next" aria-label="Sonraki dönem">
+                <span data-icon="next"></span>
+              </button>
             </div>
           </div>
-
         </div>
-
-        <div class="custom_carousel-control">
-          <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
-            <span class="sr-only">Önceki</span>
-          </a>
-          <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
-            <span class="sr-only">Sonraki</span>
-          </a>
+      </section>
+      <noscript
+        ><div class="wrap section">
+          Hava Kuvvetlerinde yedi yıl görev yaptıktan sonra 2025’te Kırıkkale Üniversitesi Bilgisayar
+          Mühendisliğinden mezun oldum. Web ve e-ticaret projeleri geliştiriyorum. Zaman çizelgesini kullanmak
+          için JavaScript’i etkinleştir. <a href="https://github.com/Mebalci">GitHub</a> ·
+          <a href="mailto:meminbalci06@gmail.com">E-posta</a>
+        </div></noscript
+      >
+      <section class="wrap section bio" id="hakkimda">
+        <div class="bio-copy">
+          <div class="eyebrow">Hakkımda</div>
+          <h2>Sahadan <br />yazılıma<span class="accent">.</span></h2>
+          <div id="about"></div>
+          <button class="pill download" data-cv><span data-icon="download"></span>CV İndir</button>
         </div>
-
-      </div>
-    </section>
-  </div>
-
-  <!-- Hakkımda kısa -->
-  <section class="about_section layout_padding">
-    <div class="container">
-      <div class="row">
-
-        <div class="col-md-6">
-          <div class="detail-box">
-            <div class="heading_container">
-              <h2>Hakkımda</h2>
-            </div>
-
-            <p>
-              Bilgisayar Mühendisliği (2025) mezunuyum. Junior .NET Developer / Backend Developer pozisyonlarında
-              kendimi geliştirmeyi ve gerçek projelerde katkı sağlamayı hedefliyorum.
-            </p>
-
-            <a href="about.html">Devamını oku</a>
+        <div class="details">
+          <div id="tabs" role="tablist" aria-label="Özgeçmiş">
+            <button id="deneyim" data-key="experience" role="tab">Deneyim</button>
+            <button id="egitim" data-key="education" role="tab">Eğitim</button>
+            <button id="beceriler" data-key="skills" role="tab">Beceriler</button>
+            <button id="sertifikalar" data-key="certificates" role="tab">Sertifikalar</button>
           </div>
+          <div id="records" role="tabpanel" tabindex="0"></div>
         </div>
-
-        <div class="col-md-6">
-          <div class="img-box">
-            <img src="images/about-img.png" alt="Hakkımda">
+      </section>
+      <section class="wrap section work" id="projeler">
+        <div class="eyebrow">Portfolyo</div>
+        <h2>Projeler<span class="accent">.</span></h2>
+        <div id="featured"></div>
+        <details id="more">
+          <summary>Diğer projeler <span id="count"></span><span data-icon="plus"></span></summary>
+          <div id="archive"></div>
+        </details>
+      </section>
+      <section class="section contact" id="iletisim">
+        <div class="wrap">
+          <div class="eyebrow">İletişim</div>
+          <h2>Konuşalım<span class="accent">.</span></h2>
+          <p id="contact-copy"></p>
+          <div class="reach">
+            <a id="email"></a
+            ><button
+              id="copy"
+              class="circle"
+              aria-label="E-posta adresini kopyala"
+              title="E-posta adresini kopyala"
+            >
+              <span data-icon="copy"></span>
+            </button>
           </div>
+          <div class="socials"></div>
         </div>
-
-      </div>
-    </div>
-  </section>
-
- <!-- Bilgiler -->
-
-  <div class="body_bg layout_padding">
-
-    <section class="service_section">
-      <div class="container">
-        <div class="heading_container">
-          <h2>Bilgiler</h2>
-        </div>
-      </div>
-
-      <div class="container">
-
-        <!-- 1. satır -->
-        <div class="row align-items-stretch">
-
-          <!-- Eğitim -->
-          <div class="col-md-6">
-            <div class="box">
-              <div class="img-box">
-                <img src="images/s-1.png" alt="Eğitim">
-              </div>
-              <h4>Eğitim</h4>
-
-              <ul class="simple-list">
-                <li>
-                  <h5>Kırıkkale Üniversitesi</h5>
-                  <span class="meta">Bilgisayar Mühendisliği • 2021 – 2025</span>
-                </li>
-                <li>
-                  <h5>Anadolu Üniversitesi</h5>
-                  <span class="meta">İşletme • 2014 – 2018</span>
-                </li>
-                <li>
-                  <h5>Milli Savunma Üniversitesi</h5>
-                  <span class="meta">Elektronik Haberleşme • 2012 – 2014</span>
-                </li>
-              </ul>
-
-              <a class="detail-btn" href="readmore.html">Detay</a>
-            </div>
-          </div>
-
-          <!-- İş deneyimi -->
-          <div class="col-md-6">
-            <div class="box">
-              <div class="img-box">
-                <img src="images/s-2.png" alt="İş Deneyimi">
-              </div>
-
-              <h4>İş Deneyimi</h4>
-
-              <ul class="simple-list">
-                <li>
-                  <h5>Başarsoft — Yazılım Geliştirici (Stajyer)</h5>
-                  <span class="meta">Ankara • Ağustos 2025 – Eylül 2025</span>
-                </li>
-                <li>
-                  <h5>GİB Teknoloji — Frontend Developer (Stajyer)</h5>
-                  <span class="meta">Ankara • Temmuz 2024 – Eylül 2024</span>
-                </li>
-                <li>
-                  <h5>Hava Kuvvetleri — Bomba İmha Uzmanı</h5>
-                  <span class="meta">2014 – 2021</span>
-                </li>
-              </ul>
-
-              <a class="detail-btn" href="readmoreis.html">Detay</a>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- 2. satır -->
-        <div class="row align-items-stretch">
-
-          <!-- Projeler -->
-          <div class="col-md-6">
-            <div class="box">
-              <div class="img-box">
-                <img src="images/s-3.png" alt="Projeler">
-              </div>
-
-              <h4>Projeler</h4>
-
-              <ul class="simple-list">
-                <li>
-                  <h5>Vergi Bilinci Web Portalı (GİB)</h5>
-                  <span class="meta">React.js • Frontend • Admin Panel</span>                  
-                </li>
-
-                <li>
-                  <h5>ÖzkanWood — Kurumsal Web Sitesi</h5>
-                  <span class="meta">React.js • Trendyol API (Python) • Netlify</span>                  
-                </li>
-
-                <li>
-                  <h5>Kayıp Eşya Platformu (Bitirme Projesi)</h5>
-                  <span class="meta">.NET Core MVC • MySQL • Flask • BERT Eşleştirme</span>
-                </li>
-              </ul>
-
-              <a class="detail-btn" href="readmoreprojects.html">Detay</a>
-            </div>
-          </div>
-
-          <!-- Sertifikalar -->
-          <div class="col-md-6">
-            <div class="box">
-              <div class="img-box">
-                <img src="images/s-4.png" alt="Sertifikalar">
-              </div>
-
-              <h4>Sertifikalar</h4>
-
-              <ul class="simple-list">
-                <li>
-                  <h5>CyberOps Associate</h5>
-                  <span class="meta">Cisco (Akbank Gençlik Akademisi) • Nisan 2023</span>
-                </li>
-                <li>
-                  <h5>HTML5 ile Web Geliştirme</h5>
-                  <span class="meta">BTK Akademi • Mayıs 2023</span>
-                </li>
-                <li>
-                  <h5>CCNAv7: Ağlara Giriş (ITN)</h5>
-                  <span class="meta">Cisco (Akbank Gençlik Akademisi) • Ocak 2023</span>
-                </li>
-              </ul>
-
-              <a class="detail-btn" href="readmoresertifika.html">Detay</a>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-  </div>
-
-  <!-- İletişim -->
-  <section class="info_section layout_padding">
-    <div class="footer_contact">
-      <div class="heading_container">
-        <h2>İletişime Geç</h2>
-      </div>
-
-      <div class="box">
-        <a href="https://www.linkedin.com/in/muhammed-emin-balc%C4%B1-96bb33109/" class="img-box" target="_blank"
-          rel="noopener" aria-label="LinkedIn">
-          <img src="images/linkedin_3992560.png" alt="LinkedIn" class="img-1">
-          <img src="images/linkedin_3536505.png" alt="LinkedIn" class="img-2">
-        </a>
-
-        <a href="https://api.whatsapp.com/send?phone=+905380800549" class="img-box" target="_blank" rel="noopener"
-          aria-label="WhatsApp">
-          <img src="images/call.png" alt="WhatsApp" class="img-1">
-          <img src="images/call-o.png" alt="WhatsApp" class="img-2">
-        </a>
-
-        <a href="mailto:meminbalci06@gmail.com" class="img-box" aria-label="E-posta">
-          <img src="images/envelope.png" alt="E-posta" class="img-1">
-          <img src="images/envelope-o.png" alt="E-posta" class="img-2">
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="container-fluid footer_section">
-    <p>© 2026 Muhammed Emin Balcı • Tüm hakları saklıdır.</p>
-  </section>
-
-  <script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
-  <script type="text/javascript" src="js/bootstrap.js"></script>
-</body>
-
+      </section>
+    </main>
+    <footer class="wrap"><span id="copyright"></span><a href="#giris">Başa dön</a></footer>
+    <dialog id="project" aria-labelledby="project-title">
+      <button class="circle close" aria-label="Kapat" autofocus><span data-icon="close"></span></button>
+      <div id="project-content"></div>
+    </dialog>
+    <div class="toast" role="status"></div>
+  </body>
 </html>
