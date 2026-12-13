@@ -1,15 +1,17 @@
-import { constellation } from './sky.js';
+import { mountScope } from './instrument.js';
+import { mountDemo } from './samples.js';
 import { esc, loadProfile, validate, draftKey } from './model.js';
 
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const paths = {
-  pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>',
+  globe:
+    '<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/>',
   play: '<path fill="currentColor" stroke-linejoin="round" d="M6 3.7V20.3L20 12Z"/>',
   pause: '<path stroke-width="4" d="M8 5V19M16 5V19"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
-  prev: '<path d="m15 5-7 7 7 7"/>',
-  next: '<path d="m9 5 7 7-7 7"/>',
+  prev: '<path fill="currentColor" d="m19 5-11 7 11 7Z"/><path stroke-width="2.6" d="M5 5v14"/>',
+  next: '<path fill="currentColor" d="m5 5 11 7-11 7Z"/><path stroke-width="2.6" d="M19 5v14"/>',
   linkedin:
     '<rect x="3" y="3" width="18" height="18" rx="3" stroke-width="1.9"/><path d="M7.5 10.6V17M11.5 10.6V17M11.5 13.6c0-4.1 5-4.2 5-.5V17" stroke-width="2"/><circle cx="7.5" cy="7.3" r=".57" fill="currentColor"/>',
   github:
@@ -30,28 +32,15 @@ function notify(message) {
 }
 
 function background() {
-  for (let i = 0; i < 46; i++) {
-    const star = document.createElement('i');
-    star.style.cssText =
-      'left:' +
-      Math.random() * 100 +
-      '%;top:' +
-      Math.random() * 37 +
-      '%;animation-delay:-' +
-      Math.random() * 6 +
-      's;animation-duration:' +
-      (1.5 + Math.random() * 3) +
-      's';
-    $('.sky').append(star);
-  }
   const time = new Intl.DateTimeFormat('tr-TR', {
     timeZone: 'Europe/Istanbul',
     hour: '2-digit',
     minute: '2-digit',
+    second: '2-digit',
   });
   const tick = () => ($('#clock').textContent = time.format(new Date()));
   tick();
-  setInterval(tick, 15000);
+  setInterval(tick, 1000);
   let sound;
   $('#audio').onclick = async (e) => {
     const button = e.currentTarget;
@@ -75,7 +64,7 @@ function navigation() {
   }
   menu.onclick = () => expand(menu.getAttribute('aria-expanded') !== 'true');
   document.addEventListener('click', (e) => {
-    if (!menu.contains(e.target) && $('#nav').classList.contains('open')) expand(false);
+    if (!e.composedPath().includes(menu) && $('#nav').classList.contains('open')) expand(false);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && $('#nav').classList.contains('open')) {
@@ -85,142 +74,170 @@ function navigation() {
   });
 }
 
+function openInfo(title, html) {
+  const dialog = $('#info');
+  $('#details').innerHTML = '<h2 id="dialog-title">' + esc(title) + '</h2>' + html;
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+  dialog.showModal();
+}
+
 function timeline({ profile, chapters }) {
-  const end = chapters.length;
-  const hero = $('.hero'),
+  const end = chapters.length,
+    buttons = [],
+    labels = [...chapters.map((c) => c.year), 'Bugün'];
+  const rail = $('#rail'),
+    scale = $('.scale'),
     play = $('#play'),
-    rail = $('#timeline');
+    scene = $('#scene');
   let current = end,
     playing = false,
     timer,
     deadline = 0,
-    remaining = 0;
-  const stops = [...chapters.map((c) => c.year), 'Bugün'];
-  const [first, ...rest] = profile.name.trim().split(/\s+/);
-  rail.innerHTML = stops
-    .map(
-      (s, i) =>
-        '<button type="button" class="stop" aria-label="' +
-        esc(s + (i === end ? '' : ', ' + chapters[i].title)) +
-        '"><i></i>' +
-        esc(s) +
-        '</button>',
-    )
-    .join('');
-  const buttons = all('.stop');
-  const intro =
-    '<div class="eyebrow">Merhaba, ben</div><h1>' +
-    esc(first) +
-    '<br>' +
-    esc(rest.join(' ')) +
-    '<span class="accent">.</span></h1><p class="roles">' +
-    esc(profile.title) +
-    ' <b>&amp;</b> ' +
-    esc(profile.role) +
-    '</p>';
-  const scene = $('#scene');
-  function windowStops() {
-    const capacity = Math.max(3, Math.floor(rail.clientWidth / (innerWidth <= 760 ? 44 : 62)) + 1);
-    const start = Math.max(0, Math.min(current - Math.floor(capacity / 2), stops.length - capacity));
-    buttons.forEach((b, i) => (b.hidden = i < start || i >= start + capacity));
-  }
-  function setPlaying(active, pause = false) {
-    if (pause && playing) remaining = Math.max(1, deadline - performance.now());
+    remainder = 0,
+    offset = 0,
+    span = end;
+  const [first, ...last] = profile.name.trim().split(/\s+/);
+  const intro = '<h1>' + esc(first) + '<br>' + esc(last.join(' ')) + '</h1><p>' + esc(profile.lead) + '</p>';
+  function pause() {
+    if (playing) remainder = Math.max(1, deadline - performance.now());
     clearTimeout(timer);
-    playing = active;
-    rail.querySelector('.progress')?.remove();
-    play.innerHTML =
-      icon(active ? 'pause' : 'play') +
-      (active ? 'Duraklat' : current === end ? 'Hikâyemi oynat' : 'Devam et');
+    playing = false;
+    play.innerHTML = icon('play');
+    play.title = current === end ? 'Zaman çizelgesini oynat' : 'Devam et';
+    play.setAttribute('aria-label', play.title);
   }
-  function show(index, autoplay = false, animate = true) {
-    if (index !== current || !autoplay) remaining = 0;
-    current = (index + stops.length) % stops.length;
-    const c = chapters[current];
-    setPlaying(autoplay && !!c);
-    hero.classList.toggle('past', !!c);
-    hero.querySelector('.constellation')?.remove();
-    if (c) $('.sky').insertAdjacentHTML('beforeend', constellation(c.year));
-    hero.style.setProperty(
-      '--tone',
-      'hue-rotate(' +
-        Math.round(-14 + (current / end) * 26) +
-        'deg) saturate(' +
-        (0.56 + (current / end) * 0.45) +
-        ')',
-    );
-    scene.innerHTML = c
-      ? '<div class="eyebrow">' +
-        esc(c.year) +
+  function layout() {
+    const capacity = Math.max(2, Math.floor(scale.clientWidth / (innerWidth < 760 ? 43 : 65)));
+    span = Math.min(end, capacity);
+    offset = Math.max(0, Math.min(current - Math.round(span / 2), end - span));
+    buttons.forEach((b, i) => {
+      b.hidden = i < offset || i > offset + span;
+      b.setAttribute('aria-pressed', i === current);
+    });
+    scale.style.setProperty('--at', ((current - offset) / span) * 100 + '%');
+    const marks = span * Math.max(1, Math.round(scale.clientWidth / span / 40));
+    scale.style.setProperty('--major', marks);
+    scale.style.setProperty('--fine', marks * 5);
+  }
+  function show(i, auto = false) {
+    const next = (i + end + 1) % (end + 1);
+    const resume = auto && next === current;
+    pause();
+    if (!resume) remainder = 0;
+    current = next;
+    const chapter = chapters[current];
+    $('.cover').classList.toggle('past', !!chapter);
+    scene.innerHTML = chapter
+      ? '<div class="marker"><b>' +
+        esc(chapter.year) +
+        '</b>' +
+        esc(chapter.label) +
         '</div><h1>' +
-        esc(c.title) +
-        '<span class="accent">.</span></h1><p class="roles">' +
-        esc(c.label) +
-        '</p><p class="narration">' +
-        esc(c.text) +
-        '</p>'
+        esc(chapter.title) +
+        '</h1><p>' +
+        esc(chapter.text) +
+        '</p><button id="today">Bugüne dön</button>'
       : intro;
-    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if (chapter)
+      $('#today').onclick = () => {
+        show(end);
+        play.focus({ preventScroll: true });
+      };
+    if (!resume && !drag && !matchMedia('(prefers-reduced-motion:reduce)').matches)
       scene.animate(
         [
-          { opacity: 0.15, transform: 'translateY(10px)' },
+          { opacity: 0.4, transform: 'translateY(5px)' },
           { opacity: 1, transform: 'none' },
         ],
-        { duration: 410, easing: 'ease-out' },
+        { duration: 240, easing: 'ease-out' },
       );
-    buttons.forEach((b, i) => b.setAttribute('aria-pressed', current === i));
-    windowStops();
-    if (playing) {
-      const duration = Math.max(8500, c.text.split(/\s+/).length * 355);
-      buttons[current].insertAdjacentHTML(
-        'beforeend',
-        '<svg class="progress" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" pathLength="1"/></svg>',
-      );
-      const delay = remaining || duration;
-      remaining = 0;
-      buttons[current].style.setProperty('--duration', duration + 'ms');
-      buttons[current].querySelector('.progress circle').style.animationDelay = delay - duration + 'ms';
-      deadline = performance.now() + delay;
-      timer = setTimeout(() => show(current + 1, true), delay);
+    setSignal(current, chapter?.year || '');
+    layout();
+    if (auto && chapter) {
+      const duration = remainder || Math.max(7300, chapter.text.split(/\s+/).length * 350);
+      deadline = performance.now() + duration;
+      timer = setTimeout(() => show(current + 1, true), duration);
+      play.innerHTML = icon('pause');
+      play.title = 'Duraklat';
+      playing = true;
+    } else {
+      play.title = chapter ? 'Devam et' : 'Zaman çizelgesini oynat';
     }
+    play.setAttribute('aria-label', play.title);
   }
-  play.onclick = () =>
-    playing ? setPlaying(false, true) : show(current === end ? 0 : current, true, current === end);
+  const setSignal = mountScope({ select: show, stop: pause, end, announce: notify });
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.title = chapters[i]?.title || 'Bugün';
+    b.onclick = () => show(i);
+    rail.append(b);
+    buttons.push(b);
+  });
+  let drag = null;
+  scale.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    const rect = scale.getBoundingClientRect();
+    drag = { x: e.clientX, start: rect.x, width: rect.width, offset, span, moved: false };
+    if (e.target === rail || e.target.closest('.ticks'))
+      show(offset + Math.max(0, Math.min(span, Math.round(((e.clientX - rect.x) / rect.width) * span))));
+  });
+  scale.addEventListener('pointermove', (e) => {
+    if (!drag || (Math.abs(e.clientX - drag.x) < 4 && !drag.moved)) return;
+    if (!drag.moved) {
+      scale.setPointerCapture(e.pointerId);
+      scale.classList.add('dragging');
+      drag.moved = true;
+    }
+    const i =
+      drag.offset +
+      Math.max(0, Math.min(drag.span, Math.round(((e.clientX - drag.start) / drag.width) * drag.span)));
+    if (i !== current) show(i);
+  });
+  const endDrag = () => {
+    drag = null;
+    scale.classList.remove('dragging');
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
   $('#prev').onclick = () => show(current - 1);
   $('#next').onclick = () => show(current + 1);
-  buttons.forEach((b, i) => (b.onclick = () => show(i)));
-  hero.addEventListener('keydown', (e) => {
-    if (e.altKey || e.metaKey || e.ctrlKey || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  play.onclick = () => (playing ? pause() : show(current === end ? 0 : current, true));
+  $('.cover').addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
     e.preventDefault();
-    show(current + (e.key === 'ArrowLeft' ? -1 : 1));
+    show(current + (e.key === 'ArrowRight' ? 1 : -1));
     if (rail.contains(e.target)) buttons[current].focus({ preventScroll: true });
   });
-  let start;
-  $('.stage').addEventListener('touchstart', (e) => (start = e.touches[0]), { passive: true });
-  $('.stage').addEventListener(
-    'touchend',
-    (e) => {
-      const to = e.changedTouches[0];
-      if (!start || !to) return;
-      const dx = start.clientX - to.clientX;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(start.clientY - to.clientY))
-        show(current + Math.sign(dx));
-      start = null;
-    },
-    { passive: true },
-  );
-  all('a[href="#giris"]').forEach((a) => a.addEventListener('click', () => show(end)));
+  let begin;
+  $('.copy').ontouchstart = (e) => (begin = e.touches[0]);
+  $('.copy').ontouchend = (e) => {
+    if (!begin) return;
+    const dx = begin.clientX - e.changedTouches[0].clientX,
+      dy = begin.clientY - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(dy)) show(current + Math.sign(dx));
+    begin = null;
+  };
+  all('[href="#giris"]').forEach((a) => a.addEventListener('click', () => show(end)));
+  $('#guide').onclick = () => {
+    pause();
+    openInfo(
+      'MB Model 06',
+      '<p>İlk bölümüm elektronik haberleşmeydi. O yüzden bu sayfada yıllar arasında bir osiloskopla geziyorsun.</p><dl><dt>Büyük düğme</dt><dd>Bir yıl seçmek için sağa sola sürükle veya bir kez tıkla. Klavyede yön tuşlarını da kullanabilirsin.</dd><dt>İki küçük düğme</dt><dd>Soldaki dalganın yüksekliğini, sağdaki hızını değiştirir. Hızı sıfıra getirince görüntü sabitlenir.</dd><dt>Kırmızı tuş</dt><dd>Ekranı açıp kapatır.</dd><dt>Ekran</dt><dd>Yılan oynamak için dokun. Yön tuşlarını kullan veya parmağını kaydır. Çıkmak için Esc tuşuna ya da kırmızı düğmeye bas.</dd></dl>',
+    );
+  };
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) setPlaying(false, true);
+    if (document.hidden) pause();
   });
-  new IntersectionObserver(([entry]) => {
-    hero.classList.toggle('offscreen', !entry.isIntersecting);
-    if (!entry.isIntersecting) setPlaying(false, true);
-  }).observe(hero);
-  new ResizeObserver(windowStops).observe(rail);
-  show(end, false, false);
+  new IntersectionObserver(([item]) => {
+    if (!item.isIntersecting) pause();
+  }).observe($('.hero'));
+  new ResizeObserver(layout).observe(scale);
+  show(end);
 }
-
 function resume(data) {
   $('#about').innerHTML = '<p>' + esc(data.profile.intro) + '</p><p>' + esc(data.profile.focus) + '</p>';
   const tabs = all('#tabs button'),
@@ -275,37 +292,91 @@ function resume(data) {
   });
 }
 
+function projectCopy(p) {
+  let label = '';
+  if (p.link) {
+    const host = new URL(p.link).hostname;
+    label = host === 'github.com' ? 'Kodu incele' : host === 'youtu.be' ? 'Oynanışı izle' : 'Siteye git';
+  }
+  return (
+    '<p>' +
+    esc(p.detail) +
+    '</p><div class="tech mono">' +
+    esc(
+      p.tags
+        .split(',')
+        .map((t) => t.trim())
+        .join(' / '),
+    ) +
+    '</div>' +
+    (label
+      ? '<a class="source-link" href="' +
+        esc(p.link) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        (label === 'Kodu incele' ? icon('github') : '') +
+        label +
+        '</a>'
+      : '')
+  );
+}
 function projects(items) {
-  const art = (p) =>
-    '<div class="art ' +
-    p.image +
-    '"><img loading="lazy" alt="" src="assets/' +
-    (p.image === 'code' ? 'ankara-small' : 'projects') +
-    '.webp"></div>';
-  const title = (p, i) =>
-    '<button data-project="' + i + '" aria-haspopup="dialog">' + esc(p.title) + icon('plus') + '</button>';
-  $('#featured').innerHTML = items
+  const cases = $('#cases'),
+    bench = $('#bench');
+  let id = -1;
+  function select(i) {
+    if (id === i) i = -1;
+    id = i;
+    const p = items[i];
+    cases.querySelectorAll('article').forEach((a, j) => {
+      a.classList.toggle('current', j === i);
+      a.querySelector('button').setAttribute('aria-expanded', j === i);
+      a.querySelector('.case-body').hidden = i !== j;
+    });
+    bench.replaceChildren();
+    bench.setAttribute('aria-label', p ? p.title + ' örneği' : 'Proje örneği');
+    bench.hidden = !p || p.image === 'code';
+    $('.showcase').classList.toggle('no-demo', bench.hidden);
+    if (!bench.hidden) mountDemo(bench, p.image);
+  }
+  cases.innerHTML = items
     .slice(0, 3)
     .map(
       (p, i) =>
-        '<article class="card">' +
-        art(p) +
-        '<span class="kicker">' +
-        esc(p.category) +
-        '</span>' +
-        title(p, i) +
-        '<p>' +
-        esc(p.summary) +
-        '</p></article>',
+        '<article><h3><button aria-controls="case-' +
+        i +
+        '">' +
+        esc(p.title) +
+        icon('plus') +
+        '</button></h3><div class="case-body" id="case-' +
+        i +
+        '">' +
+        projectCopy(p) +
+        '</div></article>',
     )
     .join('');
+  const list = [...cases.querySelectorAll('article')];
+  function place() {
+    if (id >= 0 && matchMedia('(max-width: 850px)').matches) list[id].append(bench);
+    else $('.showcase').append(bench);
+  }
+  list.forEach(
+    (article, i) =>
+      (article.querySelector('button').onclick = () => {
+        select(i);
+        place();
+        if (article.getBoundingClientRect().top < 0) article.scrollIntoView({ block: 'start' });
+      }),
+  );
+  select(0);
+  place();
+  matchMedia('(max-width: 850px)').addEventListener('change', place);
   $('#more').hidden = items.length <= 3;
-  $('#count').textContent = String(items.length - 3);
+  $('#count').textContent = '(' + Math.max(0, items.length - 3) + ')';
   $('#archive').innerHTML = items
     .slice(3)
     .map(
       (p, i) =>
-        '<button class="archive-item" data-project="' +
+        '<button data-project="' +
         (i + 3) +
         '" aria-haspopup="dialog">' +
         esc(p.title) +
@@ -316,46 +387,18 @@ function projects(items) {
         '</button>',
     )
     .join('');
-  const modal = $('#project');
-  modal.querySelector('.close').onclick = () => modal.close();
-  modal.onclick = (e) => {
-    if (e.target === modal) modal.close();
-  };
   all('[data-project]').forEach(
     (b) =>
       (b.onclick = () => {
         const p = items[b.dataset.project];
-        const link = !p.link
-          ? ''
-          : '<a class="pill warm" target="_blank" rel="noopener noreferrer" href="' +
-            esc(p.link) +
-            '">' +
-            (new URL(p.link).hostname === 'github.com' ? 'GitHub’da incele' : 'Siteyi ziyaret et') +
-            '</a>';
-        $('#project-content').innerHTML =
-          art(p) +
-          '<div class="dialog-copy"><div class="kicker">' +
-          esc(p.category) +
-          '</div><h2 id="project-title">' +
-          esc(p.title) +
-          '</h2><p>' +
-          esc(p.detail) +
-          '</p><div class="tags">' +
-          p.tags
-            .split(',')
-            .map((t) => '<span>' + esc(t.trim()) + '</span>')
-            .join('') +
-          '</div>' +
-          link +
-          '</div>';
-        modal.showModal();
-        modal.scrollTop = 0;
+        openInfo(p.title, projectCopy(p) + (p.image !== 'code' ? '<div class="sample"></div>' : ''));
+        if (p.image !== 'code') mountDemo($('.sample'), p.image);
       }),
   );
 }
-
 function contact(p) {
   $('#city').textContent = p.location;
+  $('#repo').href = p.github;
   $('#copyright').textContent = '© ' + new Date().getFullYear() + ' ' + p.name;
   $('#contact-copy').textContent = p.contact;
   const email = $('#email');
@@ -387,7 +430,9 @@ function contact(p) {
           (name === 'mail' ? '' : 'target="_blank" rel="noopener noreferrer"') +
           '>' +
           icon(name) +
-          '</a>',
+          '<span>' +
+          label +
+          '</span></a>',
       )
       .join('');
   });
@@ -398,7 +443,7 @@ async function main() {
   const data = isDraft ? validate(JSON.parse(localStorage.getItem(draftKey))?.data) : await loadProfile();
   if (isDraft) notify('Bu cihazdaki taslağı görüntülüyorsun.');
   document.title = data.profile.name + ' · ' + data.profile.title;
-  document.querySelector('meta[name=description]').content = data.profile.focus;
+  document.querySelector('meta[name=description]').content = data.profile.lead;
   background();
   navigation();
   timeline(data);

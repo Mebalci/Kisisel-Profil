@@ -7,6 +7,7 @@ import {
   loadProfile,
   validate,
   draftKey,
+  upgrade,
 } from '../assets/model.js';
 import { production, publish } from './publish.js';
 
@@ -14,7 +15,7 @@ const $ = (s) => document.querySelector(s);
 const live = production(location) && window.top === window.self;
 const hints = {
   profile: 'Bu alanlar site ve indirilebilir özgeçmiş için birlikte kullanılır.',
-  projects: 'İlk üç proje görselli olarak öne çıkar. Diğerleri aynı bölümde listelenir.',
+  projects: 'İlk üç proje öne çıkar. Uygun projeler için etkileşimli örnek seçebilirsin.',
   chapters: 'Yılları eskiden yeniye sırala. Bugün ekranı profilden otomatik oluşturulur.',
   experience: 'En güncel deneyim en üstte olsun.',
 };
@@ -49,7 +50,7 @@ function confirmChange(title, description, action) {
 }
 function editField(row, key, label, index) {
   const val = esc(row[key]);
-  const area = ['text', 'intro', 'focus', 'summary', 'detail', 'contact', 'items'].includes(key);
+  const area = ['lead', 'text', 'intro', 'focus', 'summary', 'detail', 'contact', 'items'].includes(key);
   const wide = area || ['link', 'tags', 'place'].includes(key);
   const attrs =
     ' data-key="' + key + '" data-index="' + index + '" maxlength="' + maxLength(current, key) + '"';
@@ -282,7 +283,7 @@ async function start() {
     : 'Özel önizleme · Canlı siteye yazılmaz.';
   try {
     const saved = JSON.parse(localStorage.getItem(draftKey));
-    if (saved?.data && saved?.base) {
+    if (saved?.data && saved?.base && JSON.stringify(saved.data) !== JSON.stringify(saved.base)) {
       validate(saved.base);
       if (
         Object.keys(fields).some((key) =>
@@ -290,7 +291,7 @@ async function start() {
         )
       )
         throw Error();
-      data = saved.data;
+      data = upgrade(saved.data);
       base = saved.base;
       $('#status').textContent =
         JSON.stringify(base) === JSON.stringify(source)

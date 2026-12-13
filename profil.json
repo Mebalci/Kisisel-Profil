@@ -7,129 +7,186 @@
     "email": "meminbalci06@gmail.com",
     "github": "https://github.com/Mebalci",
     "linkedin": "https://www.linkedin.com/in/muhammed-emin-balci/",
-    "intro": "Yedi yıl Hava Kuvvetlerinde astsubay olarak çalıştım. Sahada görev alırken bir yandan da ikmal ve stok takibi yaptım. 2021’de üniformayı çıkarıp yeniden öğrenci sırasına oturdum. Dört yıl sonra Kırıkkale Üniversitesinden bilgisayar mühendisi olarak mezun oldum.",
-    "focus": "Bugün işletmeler için web siteleri ve e-ticaret entegrasyonları geliştiriyorum. Kendi mağazamda 2.000’den fazla satış yaptım. Bir siparişin ekranda nasıl göründüğünü de o siparişi hazırlayan kişinin neye ihtiyaç duyduğunu da biliyorum.",
-    "contact": "Yazılım, teknik operasyonlar ve e-ticaret alanlarında yeni fırsatlara açığım."
+    "intro": "Kırıkkale’de bilgisayar mühendisliğine başladığımda iki diplomam ve Hava Kuvvetlerinde geçen yedi yılım vardı. Elektronik haberleşmeyi 2014’te, işletmeyi de astsubay olarak görev yaparken bitirmiştim. 2025’te mühendislikten mezun oldum.",
+    "focus": "Kendi mağazamda bugüne kadar 2.000’den fazla satış yaptım. Bir ürünün fotoğraflarını, seçeneklerini ve fiyatını tek tek girmenin ne kadar vakit aldığını oradan biliyorum. ÖzkanWood’un sitesini hazırlarken ürünler zaten Trendyol’da vardı. Ben de bütün listeyi oradan alıp siteye aktaran bir program yazdım.",
+    "contact": "Birlikte çalışmak istersen bana e-posta gönderebilirsin.",
+    "lead": "Bilgisayar mühendisiyim. Web uygulamaları yazıyorum ve kendi e-ticaret mağazamı işletiyorum."
   },
   "chapters": [
     {
       "year": "2012",
-      "title": "İlk sinyal",
-      "label": "Elektronik Haberleşme",
-      "text": "Milli Savunma Üniversitesinde elektronik haberleşme okumaya başladım. İki yıl boyunca sinyallerin nasıl iletildiğini ve cihazların birbirleriyle nasıl konuştuğunu öğrendim."
+      "title": "Elektronik haberleşme",
+      "label": "Milli Savunma Üniversitesi",
+      "text": "İlk okuduğum bölüm elektronik haberleşmeydi. İki yıl boyunca devrelerle ve sinyallerle uğraştım. Sayfada bir osiloskop görmenin sebebi de bu."
     },
     {
       "year": "2014",
-      "title": "Sahada yedi yıl",
-      "label": "Hava Kuvvetleri Komutanlığı",
-      "text": "Astsubay olarak göreve başladım. Saha görevlerinin yanında ikmal ve stok takibini yürüttüm. Bir yandan da Anadolu Üniversitesinde işletme okuyup 2018’de mezun oldum."
+      "title": "Hava Kuvvetleri",
+      "label": "Astsubay · 2014–2021",
+      "text": "İzmir, Ankara ve Adana’da bomba imha uzmanı olarak görev yaptım. Birliğin ikmal işleri ve stok takibiyle de ilgilendim. Bu sırada Anadolu Üniversitesinde işletme okudum."
     },
     {
       "year": "2021",
-      "title": "Yeniden öğrenci",
+      "title": "Bilgisayar mühendisliği",
       "label": "Kırıkkale Üniversitesi",
-      "text": "Hava Kuvvetlerinden ayrılıp bilgisayar mühendisliğine başladım. Elektronik altyapımın üzerine programlama, veri tabanları ve bilgisayar ağlarını ekledim."
+      "text": "Yedi yılın ardından Hava Kuvvetlerinden ayrılıp yeniden öğrenci oldum. Bu kez Kırıkkale Üniversitesinde bilgisayar mühendisliğine başladım."
     },
     {
       "year": "2024",
-      "title": "İlk yaz stajım",
-      "label": "GİB Teknoloji",
-      "text": "Vergi Bilinci portalını geliştiren ekibe katıldım. React ile yeni sayfalar hazırladım ve resim yarışmasına gelen başvuruları yönetmek için bir panel geliştirdim."
+      "title": "Vergi Bilinci",
+      "label": "GİB Teknoloji · Yaz stajı",
+      "text": "GİB’deki stajımda Vergi Bilinci portalına React ile yeni sayfalar ekledim. Resim yarışması için yazdığım panelde her öğrencinin bilgilerini gönderdiği resimle yan yana gösterdim."
     },
     {
       "year": "2025",
-      "title": "Kendi rotam",
-      "label": "Başarsoft ve mezuniyet",
-      "text": "Başarsoft’ta ilgi alanlarına göre gezi rotası çizen GEZENTİ üzerinde çalıştım. Bitirme projemde ise kayıp eşya ilanlarını metin benzerliğine göre eşleştirdim. Aynı yıl bilgisayar mühendisi olarak mezun oldum."
+      "title": "GEZENTİ",
+      "label": "Başarsoft · Yaz stajı",
+      "text": "Son stajımı Başarsoft’ta yaptım. GEZENTİ’de gezmek istediğin yerleri seçince aralarındaki yolu haritada görebiliyorsun. Aynı yıl bilgisayar mühendisliğinden mezun oldum."
     }
   ],
   "experience": [
     {
-      "period": "Mezuniyet sonrası",
+      "period": "2025 – Bugün",
       "title": "Web geliştirme ve e-ticaret",
-      "place": "Bağımsız projeler",
-      "text": "İşletmeler için web siteleri geliştirdim. Tedarikçilerin XML verilerini mağaza kategorilerine uyarladım ve pazaryeri ürünlerini API ile sitelere aktardım."
+      "place": "Bağımsız çalışmalar",
+      "text": "İşletmelere web siteleri hazırladım. Tedarikçiden gelen ürünleri mağazanın kategorilerine ayırdım ve Trendyol’daki ürünleri siteye aktardım."
     },
     {
       "period": "Ağu – Eyl 2025",
       "title": "Yazılım geliştirme stajyeri",
       "place": "Başarsoft",
-      "text": "PostGIS ve OSRM servislerini ASP.NET Core Web API ile entegre ettim. OpenLayers ile durakları ve gezi rotasını haritada gösterdim."
+      "text": "GEZENTİ’de kullanıcıların seçtiği durakları ve aralarındaki rotayı haritaya çizdim. Bunun için PostGIS ve OSRM’yi ASP.NET Core Web API’ye bağladım."
     },
     {
       "period": "Tem – Eyl 2024",
       "title": "Frontend geliştirme stajyeri",
       "place": "GİB Teknoloji",
-      "text": "Vergi Bilinci portalında React ile içerik sayfaları ve resim yarışmasının yönetim panelini geliştirdim. Farklı ekranlardaki yerleşim sorunlarını giderdim."
+      "text": "React ile Vergi Bilinci portalına sayfalar ekledim. Resim yarışmasının başvurularını incelemek ve kaydetmek için bir panel hazırladım."
     },
     {
       "period": "2014 – 2021",
       "title": "Astsubay · Bomba imha uzmanı",
       "place": "Hava Kuvvetleri Komutanlığı",
-      "text": "Yedi yıl boyunca saha görevlerinde ekip koordinasyonu sağladım. İkmal, stok takibi ve idari işlerde de sorumluluk aldım."
+      "text": "İzmir, Ankara ve Adana’da görev yaptım. Saha görevlerinin yanında ikmal, stok takibi ve idari işlerle ilgilendim."
     }
   ],
   "education": [
-    {"period": "2021 – 2025", "title": "Bilgisayar Mühendisliği", "place": "Kırıkkale Üniversitesi", "text": "Lisans"},
-    {"period": "2014 – 2018", "title": "İşletme", "place": "Anadolu Üniversitesi", "text": "Lisans"},
-    {"period": "2012 – 2014", "title": "Elektronik Haberleşme", "place": "Milli Savunma Üniversitesi", "text": "Ön lisans"}
+    {
+      "period": "2021 – 2025",
+      "title": "Bilgisayar Mühendisliği",
+      "place": "Kırıkkale Üniversitesi",
+      "text": "Lisans"
+    },
+    {
+      "period": "2014 – 2018",
+      "title": "İşletme",
+      "place": "Anadolu Üniversitesi",
+      "text": "Lisans"
+    },
+    {
+      "period": "2012 – 2014",
+      "title": "Elektronik Haberleşme",
+      "place": "Milli Savunma Üniversitesi",
+      "text": "Ön lisans"
+    }
   ],
   "skills": [
-    {"title": "Arayüz", "items": "React, JavaScript, HTML, CSS, OpenLayers"},
-    {"title": "Sunucu ve API", "items": "C#, ASP.NET Core MVC, Web API, Entity Framework Core, Python, Flask"},
-    {"title": "Veri", "items": "SQL Server, MySQL, PostgreSQL, PostGIS"},
-    {"title": "Uygulama ve araçlar", "items": "Flutter, Unity, Git, GitHub, XML, Trendyol API"}
+    {
+      "title": "Arayüz",
+      "items": "React, JavaScript, HTML, CSS, OpenLayers"
+    },
+    {
+      "title": "Sunucu ve API",
+      "items": "C#, ASP.NET Core MVC, Web API, Entity Framework Core, Python, Flask"
+    },
+    {
+      "title": "Veri",
+      "items": "SQL Server, MySQL, PostgreSQL, PostGIS"
+    },
+    {
+      "title": "Uygulama ve araçlar",
+      "items": "Flutter, Unity, Git, GitHub, XML, Trendyol API"
+    }
   ],
   "certificates": [
-    {"period": "2023", "title": "CyberOps Associate", "place": "Cisco"},
-    {"period": "2023", "title": "CCNAv7 Ağlara Giriş", "place": "Cisco"},
-    {"period": "2023", "title": "HTML5 ile Web Geliştirme", "place": "BTK Akademi"},
-    {"period": "2022", "title": "Introduction to Cybersecurity", "place": "Cisco"},
-    {"period": "2022", "title": "Linux Giriş", "place": "Cisco"}
+    {
+      "period": "2023",
+      "title": "CyberOps Associate",
+      "place": "Cisco"
+    },
+    {
+      "period": "2023",
+      "title": "CCNAv7 Ağlara Giriş",
+      "place": "Cisco"
+    },
+    {
+      "period": "2023",
+      "title": "HTML5 ile Web Geliştirme",
+      "place": "BTK Akademi"
+    },
+    {
+      "period": "2022",
+      "title": "Introduction to Cybersecurity",
+      "place": "Cisco"
+    },
+    {
+      "period": "2022",
+      "title": "Linux Giriş",
+      "place": "Cisco"
+    }
   ],
   "projects": [
-    {
-      "title": "GEZENTİ",
-      "category": "Harita ve rota",
-      "image": "map",
-      "summary": "İlgi alanlarına göre şehir içi gezi rotası oluşturan bir harita uygulaması.",
-      "detail": "Başarsoft’taki stajımda konum kayıtlarını yöneten servisleri hazırladım. PostGIS’te tutulan ilgi noktalarını OSRM ile hesaplanan rotaya bağladım. Kullanıcı seçtiği durakları ve aralarındaki yolu aynı haritada inceleyebiliyor.",
-      "tags": "ASP.NET Core, PostGIS, OSRM, OpenLayers",
-      "link": ""
-    },
     {
       "title": "Kayıp Eşya Platformu",
       "category": "Yapay zekâ",
       "image": "lost",
-      "summary": "Kayıp ve buluntu ilanlarını, açıklamalarındaki anlam benzerliğine göre eşleştiren bitirme projem.",
-      "detail": "Aynı eşyayı tarif eden iki kişi farklı kelimeler kullanabiliyor. İlanları MySQL’de sakladım ve açıklamaları Flask üzerinden çalışan BERT servisine gönderdim. Benzer bir kayıt bulunduğunda platform kullanıcıya bildirim veriyor.",
-      "tags": "ASP.NET Core MVC, MySQL, Flask, BERT",
+      "summary": "Aynı eşyayı farklı kelimelerle tarif eden iki kişiyi buluşturmak için yazdığım bitirme projesi.",
+      "detail": "Ben “lacivert sırt çantamı kaybettim” diye ilan versem, çantayı bulan kişi “mavi okul çantası” yazabilir. Bitirme projemde bu iki ilanı nasıl eşleştirebileceğimi araştırdım. Açıklamaları MiniLM ile karşılaştırdım. İlçe, marka ve renk gibi ayrıntıları da hesaba katıp aynı şehirdeki en yakın beş eşleşmeyi sıraladım.",
+      "tags": "ASP.NET Core MVC, MySQL, Flask, MiniLM",
       "link": "https://github.com/Mebalci/KayipEsyaPlatformu"
     },
     {
-      "title": "ÖzkanWood",
+      "title": "FZD ürün aktarımı",
       "category": "E-ticaret",
+      "summary": "Tedarikçinin XML dosyasından mağazaya girecek ürünleri seçen ve görsellerini ekleyen araç.",
+      "detail": "Mavi kalemle siyah kalemin üretici kodu aynı olabiliyor. Sadece o koda bakarsam mağazaya yanlış rengi ekleyebilirim. FZD için yazdığım araç barkodu, stok kodunu ve ürün kimliğini kontrol ediyor. Hangi ürün olduğu netleşmezse o satırı atlayıp rapora ekliyor.",
       "image": "shop",
-      "summary": "Trendyol’daki ürünleri işletmenin kendi web sitesinde sergileyen dijital katalog.",
-      "detail": "Ürünleri iki farklı yerde elle girmek yerine Python ile Trendyol API’den aldım. Katalog arayüzünü React ile hazırladım ve siteyi Netlify üzerinde yayına aldım.",
-      "tags": "React, Python, Trendyol API, Netlify",
-      "link": "https://ozkanwood.netlify.app/"
+      "tags": "Python, XML, Excel, GitHub Actions",
+      "link": "https://github.com/Mebalci/fzd-xml"
+    },
+    {
+      "title": "GEZENTİ",
+      "category": "Harita ve rota",
+      "image": "map",
+      "summary": "Gezilecek yerleri seçince durakları ve rotayı aynı haritada gösteren staj projem.",
+      "detail": "Başarsoft’taki stajımda şehir içi geziler için bir rota uygulaması yazdım. Haritadan birkaç yer seçtiğinde uygulama bir duraktan diğerine hangi yoldan gideceğini gösteriyor. Durakları PostGIS’te tuttum, OSRM’nin hesapladığı rotayı OpenLayers ile çizdim.",
+      "tags": "ASP.NET Core, PostGIS, OSRM, OpenLayers",
+      "link": ""
     },
     {
       "title": "Emin AutoPrime",
       "category": "Servis yönetimi",
       "image": "code",
-      "summary": "Müşteri, araç ve servis kayıtlarını bir araya getiren oto servis sistemi.",
-      "detail": "Servis çalışanları, yöneticiler ve müşteriler için ayrı yetkiler tanımladım. Randevu ve servis takibinin yanında stok, kampanya ve raporlama modüllerini geliştirdim.",
+      "summary": "Araçların servis geçmişini, değişen parçaları ve randevuları tuttuğum .NET uygulaması.",
+      "detail": "Bir araç servise tekrar geldiğinde en son ne yapıldığını görmek gerekiyor. Servis kaydına işlem ve parça eklenebilen bir ekran hazırladım. Müşteri kendi araçlarını, çalışan ise üzerinde çalıştığı kayıtları görebiliyor.",
       "tags": "ASP.NET Core MVC, EF Core, SQL Server, Identity",
       "link": "https://github.com/Mebalci/EminAutoPrime"
+    },
+    {
+      "title": "ÖzkanWood",
+      "category": "E-ticaret",
+      "image": "code",
+      "summary": "ÖzkanWood’un Trendyol’daki ürünlerini kendi sitesinde de listeledim.",
+      "detail": "Ürünleri ikinci kez elle girmek yerine Trendyol’dan Python ile çektim. React tarafında ürünlerle kategorileri eşleştirdim. Bir kategoride ürün yoksa o kategori menüde görünmüyor. Ürün detayını ve sepeti de aynı siteye ekledim.",
+      "tags": "React, Python, Trendyol API, Netlify",
+      "link": "https://ozkanwood.netlify.app/"
     },
     {
       "title": "Motion Guard",
       "category": "Bilgisayarlı görü",
       "image": "code",
-      "summary": "Video üzerinde seçilen alanlarda hareketi algılayan bir prototip.",
-      "detail": "Python ve YOLOv8 ile kamera görüntüsünü gerçek zamanlı işledim. Kullanıcı görüntü üzerinde izlemek istediği bölgeyi çizebiliyor ve hareket olduğunda bildirim alabiliyor.",
+      "summary": "Kamera görüntüsünün seçtiğim kısmında insan veya araç algılayan masaüstü uygulaması.",
+      "detail": "Ekrana bir dikdörtgen çizmek her zaman yeterli olmuyor. Bu yüzden izlenecek alanı fareyle serbestçe çizme seçeneği ekledim. Python ve YOLOv8 kullandım. Uygulamayı PyInstaller ile Windows için paketledim.",
       "tags": "Python, YOLOv8, Computer Vision",
       "link": "https://github.com/Mebalci/motion-guard-yolo"
     },
@@ -137,37 +194,37 @@
       "title": "Vergi Bilinci",
       "category": "Kamu portalı",
       "image": "code",
-      "summary": "Gelir İdaresi Başkanlığının eğitim portalı ve resim yarışması paneli.",
-      "detail": "Staj süresince portal ekibiyle birlikte çalıştım. React ile katılımcı bilgilerini ve yüklenen resimleri görüntüleyip kaydedebilen bir yönetim arayüzü geliştirdim.",
+      "summary": "GİB’deki stajımda hazırladığım portal sayfaları ve resim yarışması paneli.",
+      "detail": "Yarışmaya katılan öğrencinin bilgileriyle yüklediği resmi aynı ekranda gösterdim. Ekibin hazırladığı diğer sayfaları da farklı ekran boyutlarında kontrol edip yerleşim hatalarını düzelttim.",
       "tags": "JavaScript, React, CSS",
       "link": "https://vergibilinci.gib.gov.tr/"
-    },
-    {
-      "title": "ONRYLMZ",
-      "category": "Kurumsal web",
-      "image": "shop",
-      "summary": "CNC ve lazer kesim hizmetlerini tanıtan kurumsal web sitesi.",
-      "detail": "İşletmenin hizmetlerini farklı ekranlarda okunabilecek şekilde düzenledim. Sayfa yapısını ve içerikleri arama motorlarına uygun hâle getirdim.",
-      "tags": "React, SEO, CSS",
-      "link": "https://onrylmz.net/"
     },
     {
       "title": "BloodSGR",
       "category": "Mobil uygulama",
       "image": "code",
-      "summary": "Kan şekeri ölçümlerini kaydetmek ve önceki değerleri incelemek için mobil uygulama.",
-      "detail": "Flutter ile ölçüm girişi, geçmiş kayıtlar ve raporlama ekranları hazırladım.",
-      "tags": "Flutter, Dart",
+      "summary": "Açlık ve tokluk ölçümlerini ayrı ayrı gösteren Flutter uygulaması.",
+      "detail": "Kullanıcı bir ölçüm girerken aç ya da tok olduğunu da kaydediyor. Önceki ölçümleri ayrı listelerde inceleyebiliyor. Kayıtlar için SQLite, ekranlardaki veri akışı için Cubit kullandım.",
+      "tags": "Flutter, Dart, SQLite, Cubit",
       "link": "https://github.com/Mebalci/BloodSgr"
     },
     {
       "title": "Mezuniyet Oyunu",
       "category": "Oyun",
-      "image": "map",
-      "summary": "Oyuncunun kampüs içinde görevler tamamladığı bir üniversite oyunu.",
-      "detail": "Unity ve C# ile kampüs görevlerini, diploma toplama ve not ortalaması mekaniklerini geliştirdim.",
+      "image": "code",
+      "summary": "Kampüste geçen, beş görev ve sekiz diplomanın olduğu küçük bir Unity oyunu.",
+      "detail": "Oyunda topladığın her diploma ve bitirdiğin her görev not ortalamanı değiştiriyor. Beş görevi tamamlar ve sekiz diplomayı da bulursan 4,00 ortalamayla mezun oluyorsun.",
       "tags": "Unity, C#",
-      "link": "https://github.com/Mebalci/mezuniyet-oyunu"
+      "link": "https://youtu.be/1cR4Oe_EXP4"
+    },
+    {
+      "title": "ONRYLMZ",
+      "category": "Kurumsal web",
+      "image": "code",
+      "summary": "Ankara’da CNC ve lazer kesim yapan bir işletmenin hizmetlerini anlattığı site.",
+      "detail": "Ahşap işleme ve lazer kesim hizmetleri için ayrı içerikler hazırladım. Sayfaları React ile geliştirdim ve küçük ekranlarda da okunacak şekilde düzenledim.",
+      "tags": "React, SEO, CSS",
+      "link": "https://onrylmz.net/"
     }
   ]
 }

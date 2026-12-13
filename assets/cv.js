@@ -35,9 +35,9 @@ export function renderCV(PDF, data, fonts) {
   });
   const p = data.profile;
   doc.setProperties({ title: p.name + ' · Özgeçmiş', author: p.name });
-  const ink = '#10213F',
-    text = '#31445B',
-    copper = '#98441C',
+  const ink = '#191A18',
+    text = '#373833',
+    copper = '#AC3419',
     width = 505;
   let y = 56;
   function font(size, bold = false, color = text) {
@@ -75,7 +75,7 @@ export function renderCV(PDF, data, fonts) {
     room(96);
     y += 14;
     write(label, 14, true, copper);
-    doc.setDrawColor('#CED6DF');
+    doc.setDrawColor('#C7C8C1');
     doc.line(45, y - 9, 550, y - 9);
     y += 9;
   }
@@ -88,7 +88,7 @@ export function renderCV(PDF, data, fonts) {
     write(b, 10.4);
     y += 9;
   }
-  doc.setFillColor(16, 33, 63);
+  doc.setFillColor(25, 26, 24);
   doc.rect(0, 0, 595.28, 9, 'F');
   write(p.name, 26, true, ink);
   write(p.title + '  /  ' + p.role, 12, true, copper);

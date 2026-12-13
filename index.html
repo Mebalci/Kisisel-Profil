@@ -3,110 +3,186 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#060e22" />
-    <title>Muhammed Emin Balcı · Bilgisayar Mühendisi</title>
+    <meta name="theme-color" content="#f6f6f2" />
+    <title>Muhammed Emin Balcı — Bilgisayar Mühendisi</title>
     <meta
       name="description"
-      content="Ankara’da bilgisayar mühendisi Muhammed Emin Balcı’nın mesleki yolculuğu, web, harita ve e-ticaret projeleri ve özgeçmişi."
+      content="Muhammed Emin Balcı, bilgisayar mühendisi. Ankara’da geliştirdiğim web uygulamaları, projelerim ve özgeçmişim."
     />
     <link rel="canonical" href="https://mebalci.github.io/Kisisel-Profil/" />
-    <meta property="og:title" content="Muhammed Emin Balcı · Bilgisayar Mühendisi" />
+    <meta property="og:title" content="Muhammed Emin Balcı — Bilgisayar Mühendisi" />
     <meta
       property="og:description"
-      content="Elektronik haberleşmeden yazılıma uzanan yolculuğum ve seçili projelerim."
+      content="Ankara’da geliştirdiğim web uygulamaları, kodları ve üç küçük örnek."
     />
-    <meta property="og:image" content="https://mebalci.github.io/Kisisel-Profil/assets/ankara.webp" />
+    <meta property="og:image" content="https://mebalci.github.io/Kisisel-Profil/assets/mb06.webp" />
     <meta property="og:locale" content="tr_TR" />
     <link rel="icon" href="assets/mark.svg" />
-    <link rel="preload" href="assets/Manrope_700Bold.woff" as="font" crossorigin />
+    <link rel="preload" href="assets/base.woff2" as="font" crossorigin />
     <link rel="stylesheet" href="assets/main.css" />
     <link rel="modulepreload" href="assets/model.js" />
+    <link rel="modulepreload" href="assets/instrument.js" />
+    <link rel="preload" href="profil.json" as="fetch" crossorigin />
     <script type="module" src="assets/app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#hakkimda">Özgeçmişe geç</a>
+    <a class="skip" href="#projeler">Projelere geç</a>
     <main>
-      <section id="giris" class="hero" aria-label="Tanıtım ve zaman çizelgesi">
-        <div class="landscape" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 700px)" srcset="assets/ankara-small.webp" />
-            <img src="assets/ankara.webp" width="1672" height="941" fetchpriority="high" alt="" />
-          </picture>
-          <div class="sky"></div>
-          <div class="shade"></div>
-        </div>
-        <header class="wrap topbar">
-          <a class="logo" href="#giris" aria-label="Ana sayfa"
-            ><img src="assets/mark.svg" width="50" height="40" alt=""
+      <section class="cover wrap" id="giris" aria-label="Profil ve zaman çizelgesi">
+        <header class="mast">
+          <a href="#giris" class="brand" aria-label="Ana sayfa"
+            ><img src="assets/mark.svg" width="61" height="38" alt=""
           /></a>
-          <nav aria-label="Ana menü" id="nav">
-            <a href="#giris" aria-current="page">Ana sayfa</a>
-            <a href="#hakkimda">Hakkımda</a>
+          <nav id="nav" aria-label="Ana menü">
             <a href="#projeler">Projeler</a>
+            <a href="#hakkimda">Hakkımda</a>
             <a href="#iletisim">İletişim</a>
           </nav>
           <div class="tools">
             <button
               id="audio"
-              class="circle"
+              class="sound"
+              title="Ortam sesini aç"
               aria-label="Ortam sesi"
               aria-pressed="false"
-              title="Ortam sesini aç"
             >
-              <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <i></i><i></i><i></i><i></i><i></i>
             </button>
-            <button class="pill download" data-cv><span data-icon="download"></span>CV İndir</button>
-            <button id="menu" class="circle" aria-controls="nav" aria-expanded="false" aria-label="Menü">
+            <button data-cv class="ink"><span data-icon="download"></span>CV indir</button>
+            <button id="menu" aria-label="Menü" aria-controls="nav" aria-expanded="false">
               <span data-icon="menu"></span>
             </button>
           </div>
         </header>
-        <div class="wrap stage">
-          <div class="story">
+        <div class="hero">
+          <div class="copy">
+            <div class="locator mono">
+              <span data-icon="globe"></span><span id="city">Ankara, Türkiye</span
+              ><span class="divider">/</span><time id="clock"></time>
+            </div>
             <div id="scene" aria-live="polite" aria-atomic="true">
-              <div class="eyebrow">Merhaba, ben</div>
-              <h1>Muhammed<br />Emin Balcı<span class="accent">.</span></h1>
-              <p class="roles">Bilgisayar Mühendisi <b>&amp;</b> Full-Stack Developer</p>
+              <h1>Muhammed<br />Emin Balcı</h1>
+              <p>
+                Bilgisayar mühendisiyim. Web uygulamaları yazıyorum ve kendi e-ticaret mağazamı işletiyorum.
+              </p>
             </div>
-            <div class="actions">
-              <button class="pill warm" id="play"><span data-icon="play"></span>Hikâyemi oynat</button>
-              <div class="socials"></div>
+            <div class="socials">
+              <a href="https://github.com/Mebalci"><span data-icon="github"></span>GitHub</a
+              ><a href="https://www.linkedin.com/in/muhammed-emin-balci/"
+                ><span data-icon="linkedin"></span>LinkedIn</a
+              ><a href="mailto:meminbalci06@gmail.com"><span data-icon="mail"></span>E-posta</a>
             </div>
+          </div>
+          <div class="instrument-wrap">
+            <div class="instrument" role="group" aria-label="Etkileşimli osiloskop">
+              <img
+                class="body"
+                src="assets/mb06.webp"
+                width="1280"
+                height="853"
+                fetchpriority="high"
+                draggable="false"
+                alt="MB Model 06 osiloskop"
+              />
+              <button id="screen" aria-label="Osiloskopta Yılan oyununu aç" title="Yılan oyna">
+                <canvas id="crt" width="660" height="518"></canvas>
+                <span class="game-invite mono">YILAN OYNA</span>
+              </button>
+              <button
+                id="gain"
+                class="rotor"
+                aria-label="Dalga yüksekliği"
+                title="Dalga yüksekliğini değiştir"
+              >
+                <i></i>
+              </button>
+              <button id="speed" class="rotor" aria-label="Hareket hızı" title="Hızı değiştir veya duraklat">
+                <i></i>
+              </button>
+              <div
+                id="dial"
+                class="rotor"
+                role="slider"
+                aria-label="Yıl ayarı"
+                aria-valuemin="0"
+                aria-valuemax="5"
+                aria-valuenow="5"
+                tabindex="0"
+                title="Yılı değiştirmek için sürükle veya tıkla"
+              >
+                <i></i>
+              </div>
+              <span id="led"></span>
+              <button
+                id="power"
+                title="Ekranı kapat"
+                aria-label="Osiloskop ekranı"
+                aria-pressed="true"
+              ></button>
+            </div>
+            <button class="instruction" id="guide" aria-label="Osiloskop nasıl kullanılır?">
+              <span>Düğmeyi çevir</span>
+              <svg viewBox="0 0 80 55" aria-hidden="true">
+                <path d="M1 47Q36 58 53 37T47 22C35 26 51 44 75 7M62 12Q68 11 76 4Q76 11 78 18" />
+              </svg>
+            </button>
           </div>
         </div>
-        <div class="wrap console">
-          <div class="location">
-            <span data-icon="pin"></span><span id="city">Ankara, Türkiye</span><i></i><time id="clock"></time>
+        <div class="timeline-panel">
+          <div class="transport" role="group" aria-label="Zaman çizelgesi kontrolleri">
+            <button class="key" id="prev" aria-label="Önceki dönem" title="Önceki dönem">
+              <span data-icon="prev"></span>
+            </button>
+            <button
+              class="key"
+              id="play"
+              aria-label="Zaman çizelgesini oynat"
+              title="Zaman çizelgesini oynat"
+            >
+              <span data-icon="play"></span>
+            </button>
+            <button class="key" id="next" aria-label="Sonraki dönem" title="Sonraki dönem">
+              <span data-icon="next"></span>
+            </button>
           </div>
-          <div class="transport">
-            <div id="timeline" aria-label="Zaman çizelgesi" role="group"></div>
-            <div class="steps">
-              <button class="circle" id="prev" aria-label="Önceki dönem">
-                <span data-icon="prev"></span>
-              </button>
-              <button class="circle" id="next" aria-label="Sonraki dönem">
-                <span data-icon="next"></span>
-              </button>
-            </div>
+          <div class="scale">
+            <div id="rail" aria-label="Zaman çizelgesi" role="group"></div>
+            <div class="ticks" aria-hidden="true"><b></b></div>
           </div>
         </div>
       </section>
       <noscript
-        ><div class="wrap section">
-          Hava Kuvvetlerinde yedi yıl görev yaptıktan sonra 2025’te Kırıkkale Üniversitesi Bilgisayar
-          Mühendisliğinden mezun oldum. Web ve e-ticaret projeleri geliştiriyorum. Zaman çizelgesini kullanmak
-          için JavaScript’i etkinleştir. <a href="https://github.com/Mebalci">GitHub</a> ·
+        ><div class="wrap">
+          Yedi yıl Hava Kuvvetlerinde görev yaptım. 2025’te Kırıkkale Üniversitesi Bilgisayar Mühendisliğinden
+          mezun oldum. <a href="https://github.com/Mebalci">GitHub</a> ·
           <a href="mailto:meminbalci06@gmail.com">E-posta</a>
         </div></noscript
       >
-      <section class="wrap section bio" id="hakkimda">
-        <div class="bio-copy">
-          <div class="eyebrow">Hakkımda</div>
-          <h2>Sahadan <br />yazılıma<span class="accent">.</span></h2>
-          <div id="about"></div>
-          <button class="pill download" data-cv><span data-icon="download"></span>CV İndir</button>
+      <section class="section wrap" id="projeler">
+        <div class="section-title">
+          <h2>Projeler</h2>
+          <a class="text-link" id="repo" target="_blank" rel="noopener"
+            >GitHub profilim<span data-icon="github"></span
+          ></a>
         </div>
-        <div class="details">
+        <div class="showcase">
+          <div id="cases"></div>
+          <div id="bench"></div>
+        </div>
+        <details id="more">
+          <summary>
+            Diğer projeler <span id="count" class="mono"></span><span data-icon="plus"></span>
+          </summary>
+          <div id="archive"></div>
+        </details>
+      </section>
+      <section class="section wrap bio" id="hakkimda">
+        <div>
+          <h2>Hakkımda</h2>
+          <div id="about"></div>
+          <button data-cv class="ink"><span data-icon="download"></span>CV indir</button>
+        </div>
+        <div class="resume">
           <div id="tabs" role="tablist" aria-label="Özgeçmiş">
             <button id="deneyim" data-key="experience" role="tab">Deneyim</button>
             <button id="egitim" data-key="education" role="tab">Eğitim</button>
@@ -116,40 +192,23 @@
           <div id="records" role="tabpanel" tabindex="0"></div>
         </div>
       </section>
-      <section class="wrap section work" id="projeler">
-        <div class="eyebrow">Portfolyo</div>
-        <h2>Projeler<span class="accent">.</span></h2>
-        <div id="featured"></div>
-        <details id="more">
-          <summary>Diğer projeler <span id="count"></span><span data-icon="plus"></span></summary>
-          <div id="archive"></div>
-        </details>
-      </section>
-      <section class="section contact" id="iletisim">
-        <div class="wrap">
-          <div class="eyebrow">İletişim</div>
-          <h2>Konuşalım<span class="accent">.</span></h2>
-          <p id="contact-copy"></p>
-          <div class="reach">
-            <a id="email"></a
-            ><button
-              id="copy"
-              class="circle"
-              aria-label="E-posta adresini kopyala"
-              title="E-posta adresini kopyala"
-            >
-              <span data-icon="copy"></span>
-            </button>
-          </div>
-          <div class="socials"></div>
+      <section class="section wrap" id="iletisim">
+        <h2>İletişim</h2>
+        <p id="contact-copy"></p>
+        <div class="email-row">
+          <a id="email"></a
+          ><button id="copy" aria-label="E-postayı kopyala" title="Adresi kopyala">
+            <span data-icon="copy"></span>
+          </button>
         </div>
+        <div class="socials"></div>
       </section>
     </main>
     <footer class="wrap"><span id="copyright"></span><a href="#giris">Başa dön</a></footer>
-    <dialog id="project" aria-labelledby="project-title">
-      <button class="circle close" aria-label="Kapat" autofocus><span data-icon="close"></span></button>
-      <div id="project-content"></div>
+    <dialog id="info" aria-labelledby="dialog-title">
+      <button class="close" aria-label="Kapat"><span data-icon="close"></span></button>
+      <div id="details"></div>
     </dialog>
-    <div class="toast" role="status"></div>
+    <div role="status" class="toast"></div>
   </body>
 </html>

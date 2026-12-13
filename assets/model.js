@@ -2,6 +2,7 @@
 export const fields = {
   profile: {
     name: 'Ad soyad',
+    lead: 'Giriş yazısı',
     title: 'Unvan',
     role: 'İkinci unvan',
     location: 'Şehir ve ülke',
@@ -20,7 +21,7 @@ export const fields = {
   projects: {
     title: 'Proje adı',
     category: 'Alan',
-    image: 'Kapak',
+    image: 'Etkileşimli örnek',
     summary: 'Özet',
     detail: 'Detaylar',
     tags: 'Teknolojiler (virgülle ayır)',
@@ -37,13 +38,14 @@ export const sections = {
   projects: 'Projeler',
 };
 export const covers = {
-  map: 'Ankara haritası',
-  lost: 'Kayıp çanta',
-  shop: 'Mağaza',
-  code: 'Ankara manzarası',
+  map: 'Gezi rotası',
+  lost: 'İlan karşılaştırma',
+  shop: 'XML ürün seçimi',
+  code: 'Yalnızca metin',
 };
 export const limits = {
   name: 50,
+  lead: 165,
   year: 4,
   title: 65,
   role: 50,
@@ -68,7 +70,20 @@ export const esc = (s) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
+// Keep backups made with the first version readable.
+export function upgrade(data) {
+  if (data?.profile && typeof data.profile === 'object' && data.profile.lead === undefined) {
+    data.profile.lead = [data.profile.title, data.profile.role].join(' · ');
+    if (Array.isArray(data.projects))
+      for (const item of data.projects) {
+        if (!item || typeof item !== 'object') continue;
+        item.image = { GEZENTİ: 'map', 'Kayıp Eşya Platformu': 'lost' }[item.title] || 'code';
+      }
+  }
+  return data;
+}
 export function validate(data) {
+  upgrade(data);
   for (const group of Object.keys(fields)) {
     const list = group === 'profile' ? [data?.profile] : data?.[group];
     const prefix = sections[group];
