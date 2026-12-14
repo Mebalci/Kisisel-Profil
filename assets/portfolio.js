@@ -1,4 +1,4 @@
-import { esc } from './model.js';
+import { esc, recordPhoto } from './model.js';
 
 const pieces = {
   vitrin: ['vitrin', 'FZD Store ana sayfası için masaüstü ve mobil tasarım çalışması', 1220, 804],
@@ -43,13 +43,14 @@ function external(job) {
     : '';
 }
 function galleryDetail(job) {
-  if (job.art === 'vitrin')
+  if (job.photo) return recordPhoto(job);
+  if (!job.photo && job.art === 'vitrin')
     return (
       '<div class="spread">' +
       art('vitrin', true) +
       '<div class="proof-switch" role="group" aria-label="Mağaza çalışmaları"><button aria-pressed="true" data-piece="vitrin">Ana sayfa</button><button aria-pressed="false" data-piece="kart">Ürün kartları</button></div></div>'
     );
-  if (job.art === 'poster')
+  if (!job.photo && job.art === 'poster')
     return (
       '<div class="spread">' +
       art('poster', true) +
@@ -95,16 +96,16 @@ export function portfolio(jobs, openInfo) {
       (job, i) =>
         '<article class="work' +
         (!i ? ' flagship' : '') +
-        (job.art === 'none' ? ' plain' : '') +
+        (!job.photo && job.art === 'none' ? ' plain' : '') +
         '">' +
-        (job.art === 'none'
+        (!job.photo && job.art === 'none'
           ? ''
           : '<button class="view-art" aria-label="' +
             esc(job.title) +
             ' çalışmasını incele" aria-haspopup="dialog" data-job="' +
             i +
             '">' +
-            art(job.art) +
+            (recordPhoto(job) || art(job.art)) +
             '</button>') +
         '<div class="work-copy"><span class="mono">' +
         esc(job.category) +
@@ -117,9 +118,9 @@ export function portfolio(jobs, openInfo) {
         '<div class="actions"><button class="inline-link" aria-haspopup="dialog" data-job="' +
         i +
         '">' +
-        (job.art === 'poster'
+        (!job.photo && job.art === 'poster'
           ? 'Baskı ölçüsünü dene'
-          : job.art === 'vitrin'
+          : !job.photo && job.art === 'vitrin'
             ? 'Görselleri incele'
             : 'İşi incele') +
         '</button>' +
@@ -153,7 +154,7 @@ export function portfolio(jobs, openInfo) {
                 .forEach((b) => b.setAttribute('aria-pressed', b === button));
             }),
         );
-        if (job.art === 'poster') {
+        if (!job.photo && job.art === 'poster') {
           function resize(i) {
             const { ratio, caption } = printLayout(i);
             pane.querySelector('.paper-print').style.aspectRatio = ratio;

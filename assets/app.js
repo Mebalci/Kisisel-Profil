@@ -1,3 +1,4 @@
+import { recordPhoto } from './model.js';
 import { mountScope } from './instrument.js';
 import { mountDemo } from './samples.js';
 import { portfolio } from './portfolio.js';
@@ -141,7 +142,7 @@ function timeline({ profile, chapters }) {
         esc(chapter.title) +
         '</h1><p>' +
         esc(chapter.text) +
-        '</p><button id="today">Bugüne dön</button>'
+        '</p>' + recordPhoto(chapter) + '<button id="today">Bugüne dön</button>'
       : intro;
     if (chapter)
       $('#today').onclick = () => {
@@ -247,6 +248,7 @@ function resume(data, index) {
     '</p><p>' +
     esc(data.profile.focus) +
     '</p>' +
+    recordPhoto(data.profile) +
     (data.track.story ? '<p>' + esc(data.track.story) + '</p>' : '');
   const tabs = all('#tabs button'),
     panel = $('#records');
@@ -266,6 +268,7 @@ function resume(data, index) {
       '<h3>' +
       esc(r.title) +
       '</h3>' +
+      recordPhoto(r) +
       (r.text || r.items ? '<p>' + esc(r.text || r.items) + '</p>' : '') +
       '</article>';
     if (button.dataset.key !== 'experience') {
@@ -332,7 +335,7 @@ function projectCopy(p) {
   return (
     '<p>' +
     esc(p.detail) +
-    '</p><div class="tech mono">' +
+    '</p>' + recordPhoto(p) + '<div class="tech mono">' +
     esc(
       p.tags
         .split(',')

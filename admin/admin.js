@@ -11,6 +11,8 @@ import {
   draftKey,
   upgrade,
 } from '../assets/model.js';
+import { fitsBackup, recordPhoto } from '../assets/model.js';
+import { preparePhoto } from './photo.js';
 import { production, publish } from './publish.js';
 
 const $ = (s) => document.querySelector(s);
@@ -19,8 +21,8 @@ const hints = {
   profile:
     'Bu bilgiler tüm sürümlerde ortak. Karşılama yazısını ve CV özetini Başvuru sürümlerinden değiştir.',
   tracks:
-    'Giriş yazısı, iletişim metni ve PDF seçilen işe göre değişir. Taslaklar yalnızca bu tarayıcıda açılır.',
-  work: 'İlk kayıt büyük gösterilir. Mevcut görsellerden birini seçebilir veya yalnızca yazıyla yeni bir iş ekleyebilirsin.',
+    'Tek portfolyon var. Ana bağlantı e-ticaret görünümünü açar. Teknik destek ve ofis bağlantıları aynı içerikleri farklı sırayla gösterir. Giriş yazısı ve indirilen CV de seçilen alana göre değişir. İşlerini bir kez eklemen yeterli.',
+  work: 'Yeni bir iş eklerken kendi görselini yükleyebilir veya hazır görsellerden birini seçebilirsin.',
   projects: 'İlk üç proje öne çıkar. Uygun projeler için etkileşimli örnek seçebilirsin.',
   chapters: 'Yılları eskiden yeniye sırala. Bugün ekranı profilden otomatik oluşturulur.',
   experience: 'En güncel deneyim en üstte olsun.',
@@ -126,9 +128,12 @@ function render(open = 0) {
   const list = single ? [data.profile] : data[current];
   $('#edit').innerHTML = list
     .map((row, i) => {
-      const inputs = Object.entries(fields[current])
+      let inputs = Object.entries(fields[current])
         .map(([key, label]) => editField(row, key, label, i))
         .join('');
+      if (current !== 'tracks') inputs += '<div class="wide upload"><label>' + (row.photo ? 'Görseli değiştir' : 'Görsel ekle') +
+        '<input type="file" data-photo="' + i + '" accept="image/jpeg,image/png,image/webp"></label><small>JPG, PNG veya WebP · En fazla 12 MB</small>' +
+        recordPhoto(row) + (row.photo ? '<button type="button" data-remove-photo="' + i + '">Yüklenen görseli kaldır</button>' : '') + '</div>';
       if (single) return '<div class="editor">' + inputs + '</div>';
       if (current === 'tracks') {
         return (
@@ -187,7 +192,35 @@ function bind() {
     if (summary) summary.textContent = rowTitle(row, Number(index));
     save();
   };
+  function photoRow(index) { return current === 'profile' ? data.profile : data[current][index]; }
+  $('#edit').onchange = async (e) => {
+    const input = e.target;
+    if (!input.matches('[data-photo]') || !input.files[0]) return;
+    const index = Number(input.dataset.photo), row = photoRow(index), file = input.files[0];
+    input.disabled = true;
+    try {
+      const photo = await preparePhoto(file);
+      if (!input.isConnected || photoRow(index) !== row) return;
+      const previous = row.photo;
+      row.photo = photo;
+      if (!fitsBackup(data) || !save()) {
+        if (previous) row.photo = previous;
+        else delete row.photo;
+        throw Error('Görsel kaydedilemedi. Daha küçük bir dosya seç veya eski bir görseli kaldır.');
+      }
+      render(index);
+      warn('Görsel taslağa eklendi.');
+    } catch (err) { warn(err.message); }
+    finally { input.disabled = false; input.value = ''; }
+  };
   $('#edit').onclick = async (e) => {
+    if (e.target.hasAttribute('data-remove-photo')) {
+      const i = Number(e.target.dataset.removePhoto), row = photoRow(i), previous = row.photo;
+      delete row.photo;
+      if (!save()) { row.photo = previous; warn('Değişiklik kaydedilemedi.'); return; }
+      render(i);
+      return;
+    }
     const { link, show, pdf } = e.target.dataset;
     if (link !== undefined) {
       const href = trackURL(new URL('../', location.href), Number(link));
@@ -296,7 +329,7 @@ function bind() {
     e.target.value = '';
     if (!f) return;
     try {
-      if (f.size > 512000) throw Error('Yedek dosyası çok büyük.');
+      if (f.size > 1000000) throw Error('Yedek dosyası çok büyük.');
       const incoming = validate(JSON.parse(await f.text()));
       confirmChange('Yedek yüklensin mi?', 'Mevcut taslağın yerine bu dosya kullanılacak.', () => {
         data = incoming;

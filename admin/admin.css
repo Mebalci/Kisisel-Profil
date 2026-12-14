@@ -324,3 +324,7 @@ dialog a {
 #sections button {
   min-height: 42px;
 }
+
+.upload { display:grid; gap:.6rem; justify-items:start; }
+.upload label { width:100%; }
+.upload .record-photo { max-height:10rem; max-width:100%; object-fit:contain; }

@@ -211,3 +211,16 @@ test('Poster crop calculation reflects a 2:3 print fitted to each frame', () => 
   assert.match(printLayout(1).caption, /tamamı/);
   assert.match(printLayout(2).caption, /%17/);
 });
+
+test('A photo follows its record through backup, restore and all application views', async () => {
+  const { recordPhoto } = await import('../assets/model.js');
+  const data = structuredClone(profile);
+  data.work[0].photo = 'data:image/jpeg;base64,/9j/2Q==';
+  const restored = validate(JSON.parse(JSON.stringify(data)));
+  for (const i of [0, 1, 2]) assert.ok(recordPhoto(viewFor(restored, i).work[0]).includes(data.work[0].photo));
+  data.work[0].photo = 'javascript:alert(1)';
+  assert.equal(recordPhoto(data.work[0]), '');
+  assert.throws(() => validate(data));
+  delete data.work[0].photo;
+  assert.equal(recordPhoto(validate(data).work[0]), '');
+});

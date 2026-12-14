@@ -22,7 +22,7 @@ export const fields = {
   work: {
     title: 'İş veya mağaza adı',
     category: 'Üst başlık',
-    art: 'Görsel',
+    art: 'Hazır görsel (kendi görselini yüklemediğinde)',
     summary: 'Kısa açıklama',
     detail: 'Yaptığım işler',
     tags: 'Yöntemler ve araçlar',
@@ -166,6 +166,18 @@ export function upgrade(data) {
   }
   return data;
 }
+export function validPhoto(value) {
+  return typeof value === 'string' && value.length <= 100000 &&
+    /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value);
+}
+export function fitsBackup(data) {
+  return new TextEncoder().encode(JSON.stringify(data, null, 2)).length < 950000;
+}
+export function recordPhoto(row) {
+  return validPhoto(row.photo)
+    ? '<img class="record-photo" src="' + row.photo + '" alt="' + esc(row.title || row.name || '') + '" loading="lazy">'
+    : '';
+}
 export function validate(data) {
   upgrade(data);
   for (const group of Object.keys(fields)) {
@@ -179,6 +191,7 @@ export function validate(data) {
     )
       throw Error(prefix + ' için kayıt sayısını kontrol et.');
     for (const [i, row] of list.entries()) {
+      if (row?.photo !== undefined && !validPhoto(row.photo)) throw Error(prefix + ' · Geçersiz görsel.');
       for (const [k, title] of Object.entries(fields[group])) {
         const v = row?.[k];
         const warn = () => {
@@ -205,6 +218,7 @@ export function validate(data) {
       }
     }
   }
+  if (!fitsBackup(data)) throw Error('Görsel alanı doldu. Bir görseli kaldırıp yeniden dene.');
   return data;
 }
 export async function loadProfile() {

@@ -304,3 +304,7 @@
     height: 72%;
   }
 }
+
+.record-photo { display:block; max-width:100%; width:auto; height:auto; max-height:30rem; object-fit:contain; margin-block:1rem; }
+.view-art .record-photo { width:100%; margin:auto; }
+#scene .record-photo { max-height:clamp(4rem,12vh,8rem); }
