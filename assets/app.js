@@ -1,6 +1,7 @@
 import { mountScope } from './instrument.js';
 import { mountDemo } from './samples.js';
-import { esc, loadProfile, validate, draftKey } from './model.js';
+import { portfolio } from './portfolio.js';
+import { esc, loadProfile, validate, draftKey, viewFor, trackIndex } from './model.js';
 
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
@@ -82,6 +83,7 @@ function openInfo(title, html) {
     if (e.target === dialog) dialog.close();
   };
   dialog.showModal();
+  dialog.scrollTop = 0;
 }
 
 function timeline({ profile, chapters }) {
@@ -238,8 +240,14 @@ function timeline({ profile, chapters }) {
   new ResizeObserver(layout).observe(scale);
   show(end);
 }
-function resume(data) {
-  $('#about').innerHTML = '<p>' + esc(data.profile.intro) + '</p><p>' + esc(data.profile.focus) + '</p>';
+function resume(data, index) {
+  $('#about').innerHTML =
+    '<p>' +
+    esc(data.profile.intro) +
+    '</p><p>' +
+    esc(data.profile.focus) +
+    '</p>' +
+    (data.track.story ? '<p>' + esc(data.track.story) + '</p>' : '');
   const tabs = all('#tabs button'),
     panel = $('#records');
   function tab(button) {
@@ -249,20 +257,43 @@ function resume(data) {
       b.tabIndex = button === b ? 0 : -1;
     }
     panel.setAttribute('aria-labelledby', button.id);
-    panel.innerHTML = data[button.dataset.key]
-      .map(
-        (r) =>
-          '<article class="entry">' +
-          (r.place
-            ? '<div><strong>' + esc(r.place) + '</strong><small>' + esc(r.period) + '</small></div>'
-            : '') +
-          '<h3>' +
-          esc(r.title) +
-          '</h3>' +
-          (r.text || r.items ? '<p>' + esc(r.text || r.items) + '</p>' : '') +
-          '</article>',
-      )
-      .join('');
+    const rows = data[button.dataset.key];
+    const renderEntry = (r) =>
+      '<article class="entry">' +
+      (r.place
+        ? '<div><strong>' + esc(r.place) + '</strong><small>' + esc(r.period) + '</small></div>'
+        : '') +
+      '<h3>' +
+      esc(r.title) +
+      '</h3>' +
+      (r.text || r.items ? '<p>' + esc(r.text || r.items) + '</p>' : '') +
+      '</article>';
+    if (button.dataset.key !== 'experience') {
+      panel.innerHTML = rows.map(renderEntry).join('');
+      return;
+    }
+    const featured =
+      index === 1
+        ? ['field', 'intern', 'sites', 'job']
+        : index === 2
+          ? ['catalog', 'etsy', 'field', 'job']
+          : ['catalog', 'etsy', 'sites', 'job'];
+    const primary = rows.filter((r) => featured.includes(r.kind));
+    const rest = rows.filter((r) => !featured.includes(r.kind));
+    primary.sort((a, b) => featured.indexOf(a.kind) - featured.indexOf(b.kind));
+    panel.innerHTML =
+      primary.map(renderEntry).join('') +
+      (rest.length
+        ? '<details class="more-jobs" ' +
+          (!primary.length ? 'open' : '') +
+          '><summary>Diğer deneyimler (' +
+          rest.length +
+          ')' +
+          icon('plus') +
+          '</summary>' +
+          rest.map(renderEntry).join('') +
+          '</details>'
+        : '');
   }
   tabs.forEach((b, i) => {
     b.onclick = () => tab(b);
@@ -282,7 +313,7 @@ function resume(data) {
     if (active) {
       tab(active);
       $('#hakkimda').scrollIntoView({ behavior: 'instant' });
-    } else if (['#projeler', '#iletisim', '#hakkimda'].includes(location.hash))
+    } else if (['#isler', '#projeler', '#iletisim', '#hakkimda'].includes(location.hash))
       $(location.hash).scrollIntoView({ behavior: 'instant' });
   }
   tab(tabs[0]);
@@ -440,23 +471,36 @@ function contact(p) {
 
 async function main() {
   const isDraft = new URLSearchParams(location.search).has('taslak');
-  const data = isDraft ? validate(JSON.parse(localStorage.getItem(draftKey))?.data) : await loadProfile();
+  const raw = isDraft ? validate(JSON.parse(localStorage.getItem(draftKey))?.data) : await loadProfile();
+  const index = trackIndex(new URLSearchParams(location.search).get('alan'));
+  const data = viewFor(raw, index);
+  if (index) {
+    $('#isler').before($('#hakkimda'));
+    $('#nav').prepend($('#nav a[href="#hakkimda"]'));
+    $('.skip').href = '#hakkimda';
+    $('.skip').textContent = 'Özgeçmişe geç';
+  }
+  if (index === 1) {
+    $('#isler').before($('#projeler'));
+    $('#nav a[href="#isler"]').before($('#nav a[href="#projeler"]'));
+  }
   if (isDraft) notify('Bu cihazdaki taslağı görüntülüyorsun.');
-  document.title = data.profile.name + ' · ' + data.profile.title;
+  document.title = data.profile.name + ' · ' + data.track.title;
   document.querySelector('meta[name=description]').content = data.profile.lead;
   background();
   navigation();
   timeline(data);
   contact(data.profile);
   projects(data.projects);
-  resume(data);
+  portfolio(data.work, openInfo);
+  resume(data, index);
   all('[data-cv]').forEach(
     (button) =>
       (button.onclick = async () => {
         all('[data-cv]').forEach((b) => (b.disabled = true));
         try {
           const { download } = await import('./cv.js');
-          await download(data);
+          await download(raw, index);
         } catch (err) {
           console.error(err);
           notify('PDF oluşturulamadı. Bağlantını kontrol edip tekrar dene.');

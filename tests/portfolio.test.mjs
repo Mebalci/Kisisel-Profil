@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { validate, esc } from '../assets/model.js';
+import { validate, esc, trackIndex, trackURL, viewFor } from '../assets/model.js';
 import { publish, production } from '../admin/publish.js';
-import { renderCV } from '../assets/cv.js';
+import { printLayout } from '../assets/portfolio.js';
+import { renderCV, selectedJobs } from '../assets/cv.js';
 import { matchScore, weights, variants, resolve, route } from '../assets/demo.js';
 import { angleFor } from '../assets/instrument.js';
 import { snake } from '../assets/snake.js';
@@ -98,19 +99,23 @@ test('CV is a readable PDF and supports larger future profiles', () => {
   assert.match(cv.output().slice(0, 8), /^%PDF/);
   assert.ok(cv.getNumberOfPages() >= 1);
   const extra = structuredClone(profile);
-  extra.projects = Array.from({ length: 45 }, () => profile.projects[0]);
+  extra.experience = Array.from({ length: 45 }, () => profile.experience[0]);
   assert.ok(renderCV(pdf.jsPDF, extra, fonts).getNumberOfPages() > 2);
 });
 
 test('First release backups can be opened without obsolete demo types', () => {
   const old = structuredClone(profile);
-  delete old.profile.lead;
+  old.profile.role = 'Geliştirici';
+  old.profile.contact = old.tracks[0].contact;
+  delete old.tracks;
+  delete old.work;
+  old.experience.forEach((r) => delete r.kind);
   for (const project of old.projects) project.image = 'shared';
   const migrated = validate(old);
-  assert.match(migrated.profile.lead, /Bilgisayar Mühendisi/);
+  assert.match(migrated.tracks[0].lead, /Bilgisayar Mühendisi/);
   assert.equal(migrated.projects.find((p) => p.title === 'Kayıp Eşya Platformu')?.image, 'lost');
   assert.equal(migrated.projects.find((p) => p.title === 'GEZENTİ')?.image, 'map');
-  assert.equal(migrated.projects.find((p) => p.title === 'ÖzkanWood')?.image, 'code');
+  assert.equal(migrated.projects.find((p) => p.title === 'Emin AutoPrime')?.image, 'code');
 });
 test('Same city is required and losing a colour match can drop a listing below 0.90', () => {
   const keys = Object.keys(weights);
@@ -160,4 +165,49 @@ test('Snake resists reverse movement, pauses in the background and stops at the 
   game.turn('ArrowUp');
   for (let step = 1; step <= 8; step++) game.paint(step * 250);
   assert.equal(game.finished, true);
+});
+
+test('Three role links are stable and private draft URLs cannot leak into share links', () => {
+  const base = 'https://mebalci.github.io/Kisisel-Profil/?taslak=1#isler';
+  for (const [index, key] of ['eticaret', 'teknik', 'ofis'].entries()) {
+    const link = trackURL(base, index);
+    assert.equal(trackIndex(new URL(link).searchParams.get('alan')), index);
+    assert.ok(!link.includes('taslak'));
+    assert.equal(new URL(trackURL(base, index, true)).searchParams.get('taslak'), '1');
+    assert.equal(viewFor(profile, index).profile.lead, profile.tracks[index].lead);
+    assert.equal(trackIndex(key), index);
+  }
+  assert.equal(trackIndex('constructor'), 0);
+  assert.equal(selectedJobs(profile, 1).selected[0].kind, 'field');
+  assert.ok(!profile.profile.phone);
+});
+test('Each targeted public CV has one page and a distinct job focus', () => {
+  const fonts = ['400Regular', '700Bold'].map((k) =>
+    read('assets/pdf/Manrope_' + k + '.ttf').toString('base64'),
+  );
+  for (let i = 0; i < 3; i++) {
+    const cv = renderCV(pdf.jsPDF, profile, fonts, i);
+    assert.equal(cv.getNumberOfPages(), 1);
+    assert.ok(cv.__private__.getDocumentProperties().title.includes(profile.tracks[i].title));
+  }
+});
+test('Only local artwork identifiers, known job types and the exact three tracks are accepted', () => {
+  for (const change of [
+    (d) => (d.work[0].art = '../admin'),
+    (d) => (d.work[0].link = 'data:text/plain,xx'),
+    (d) => (d.experience[1].kind = 'other'),
+    (d) => d.tracks.pop(),
+    (d) => (d.tracks[0].lead = ''),
+  ]) {
+    const testData = structuredClone(profile);
+    change(testData);
+    assert.throws(() => validate(testData));
+  }
+  for (const k of ['vitrin', 'kart', 'rina', 'ahsap', 'atolye', 'poster'])
+    assert.equal(read('assets/work/' + k + '.webp').toString('ascii', 8, 12), 'WEBP');
+});
+test('Poster crop calculation reflects a 2:3 print fitted to each frame', () => {
+  assert.match(printLayout(0).caption, /12,7 × 17,8 cm.*%7/);
+  assert.match(printLayout(1).caption, /tamamı/);
+  assert.match(printLayout(2).caption, /%17/);
 });

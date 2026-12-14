@@ -309,3 +309,18 @@ dialog a {
     font-size: 0.82rem;
   }
 }
+
+#sections button {
+  padding-block: 9px;
+}
+.row-tools:has([data-show]) {
+  flex-wrap: wrap;
+}
+.row-tools [data-link]:last-child {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#sections button {
+  min-height: 42px;
+}

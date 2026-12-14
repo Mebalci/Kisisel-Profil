@@ -2,72 +2,143 @@
   "profile": {
     "name": "Muhammed Emin Balcı",
     "title": "Bilgisayar Mühendisi",
-    "role": "Full-Stack Developer",
     "location": "Ankara, Türkiye",
     "email": "meminbalci06@gmail.com",
     "github": "https://github.com/Mebalci",
     "linkedin": "https://www.linkedin.com/in/muhammed-emin-balci/",
-    "intro": "Kırıkkale’de bilgisayar mühendisliğine başladığımda iki diplomam ve Hava Kuvvetlerinde geçen yedi yılım vardı. Elektronik haberleşmeyi 2014’te, işletmeyi de astsubay olarak görev yaparken bitirmiştim. 2025’te mühendislikten mezun oldum.",
-    "focus": "Kendi mağazamda bugüne kadar 2.000’den fazla satış yaptım. Bir ürünün fotoğraflarını, seçeneklerini ve fiyatını tek tek girmenin ne kadar vakit aldığını oradan biliyorum. ÖzkanWood’un sitesini hazırlarken ürünler zaten Trendyol’da vardı. Ben de bütün listeyi oradan alıp siteye aktaran bir program yazdım.",
-    "contact": "Birlikte çalışmak istersen bana e-posta gönderebilirsin.",
-    "lead": "Bilgisayar mühendisiyim. Web uygulamaları yazıyorum ve kendi e-ticaret mağazamı işletiyorum."
+    "intro": "Üniversitedeyken bir yandan bilgisayar mühendisliği okuyordum, bir yandan da Etsy’de kendi tasarladığım posterleri satıyordum. O zamanlar mezun olunca yazılımcı olacağımı düşünüyordum. Dükkân ise okulun yanında, keyif aldığım bir uğraştı.",
+    "focus": "ÖzkanWood’un sitesini yaparken ürünleri fotoğraflarıyla birlikte eklemem gerekiyordu. Kendi dükkânımdan biliyorum, tek tek girince bu iş epey vakit alıyor. Ürünler zaten Trendyol’da vardı. Ben de listeyi oradan çekip siteye aktaran bir program yazdım."
   },
+  "tracks": [
+    {
+      "title": "E-ticaret ve ürün içerikleri",
+      "lead": "Bilgisayar mühendisiyim. FZD Store’da ürünleri siteye ekliyor, kategorileri düzenliyor ve mağazanın vitriniyle ilgileniyorum.",
+      "summary": "FZD Store’da bir ürünün tedarikçi listesinden mağaza vitrinine kadar bütün hazırlığını yapıyorum. Hem hazır e-ticaret panelleriyle çalışıyorum hem de toplu ürün girişini kolaylaştıran araçlar yazıyorum. Ürün içeriği ve katalog yönetimi alanında çalışmak istiyorum.",
+      "contact": "Ankara’da e-ticaret, ürün girişi ve katalog yönetimi üzerine bir iş arıyorum. Mağazanızda bu işleri üstlenecek birine ihtiyacınız varsa tanışalım.",
+      "tools": "Qukasoft, Excel, XML, Trendyol API, Etsy, Printify, Canva, Python, HTML ve CSS",
+      "sample": "FZD Store için Excel’de düzenlediğim ürün listesini tedarikçinin XML dosyasıyla eşleştiren bir araç yazdım. İki renk aynı üretici kodunu taşıyorsa barkodu kontrol ediyorum. Sonuç belirsizse araç o satırı ayırıp raporluyor.",
+      "story": "Bugün FZD Store’da da bazen bir ürünün adını düzeltiyorum, bazen aynı hatayı bütün listede bulacak bir araç yazıyorum. Bundan sonra da bir mağazanın ürün ve katalog tarafında çalışmak istiyorum."
+    },
+    {
+      "title": "Teknik destek ve saha hizmetleri",
+      "lead": "Bilgisayar mühendisiyim. Elektronik haberleşme okudum, yedi yıl sahada görev yaptım. Şimdi teknik destek ve saha ekiplerinde çalışmak istiyorum.",
+      "summary": "Elektronik haberleşme ve bilgisayar mühendisliği mezunuyum. Yedi yıllık saha deneyimim var. Yangın algılama, kamera ve geçiş sistemlerinin kurulumunu deneyimli bir ekiple sahada öğrenebileceğim bir iş arıyorum.",
+      "contact": "Ankara’da kurulum ve teknik servis işlerini sahada öğrenebileceğim bir ekip arıyorum. Yangın algılama, kamera ve geçiş sistemleri ilgimi çekiyor.",
+      "tools": "Elektronik haberleşme, temel ağ bilgisi, SQL, Python, Excel, Git, teknik kayıt ve stok takibi",
+      "sample": "GİB’deki stajımda farklı ekran boyutlarında bozulan sayfaları kontrol edip yerleşim hatalarını düzelttim. Başarsoft’ta gezi rotasının hesaplanması ve ekrana çizilmesi için harita servislerini birbirine bağladım.",
+      "story": "İlk okuduğum bölüm elektronik haberleşmeydi. Yedi yıl sahada çalıştıktan sonra bilgisayar mühendisliğini bitirdim. Şimdi bir ekiple kuruluma gidip işi yerinde öğrenmek, zamanla servis sorumluluğu almak istiyorum."
+    },
+    {
+      "title": "Ofis ve operasyon desteği",
+      "lead": "Siparişleri, ürün listelerini ve müşteri yazışmalarını takip ediyorum. Daha önce birliğimin ikmal, stok ve idari işlerinde görev aldım.",
+      "summary": "İşletme ve bilgisayar mühendisliği mezunuyum. İkmal ve stok takibinde, ürün listelerinin düzenlenmesinde ve sipariş takibinde çalıştım. Günlük kayıt ve yazışmaları takip edebileceğim bir ofis veya operasyon destek pozisyonu arıyorum.",
+      "contact": "Ankara’da sipariş, evrak ve günlük iş takibini üstlenebileceğim bir ofis veya operasyon ekibi arıyorum. Bana e-postayla ulaşabilirsiniz.",
+      "tools": "Excel, ürün ve stok listeleri, sipariş takibi, müşteri yazışmaları, kargo ve iade takibi, Qukasoft",
+      "sample": "Bir ürün listesinde eksik veya birbiriyle çelişen kayıtları bulmak için Excel ile çalışan bir kontrol aracı hazırladım. Hangi satırın neden aktarılamadığını raporda görebiliyor, tüm listeyi baştan girmeden düzeltebiliyorum.",
+      "story": "Birliğimde ikmal ve stok kayıtlarıyla ilgileniyordum. Kendi dükkânımda da müşteriye ne zaman dönüş yapacağımı, hangi baskının hazır olduğunu ve kargoya ne zaman verildiğini takip ediyorum. Bu tecrübeyi bir ofis ekibinde kullanmak istiyorum."
+    }
+  ],
   "chapters": [
     {
       "year": "2012",
       "title": "Elektronik haberleşme",
-      "label": "Milli Savunma Üniversitesi",
-      "text": "İlk okuduğum bölüm elektronik haberleşmeydi. İki yıl boyunca devrelerle ve sinyallerle uğraştım. Sayfada bir osiloskop görmenin sebebi de bu."
+      "label": "İlk üniversitem",
+      "text": "İlk okuduğum bölüm elektronik haberleşmeydi. İki yıl boyunca devrelerle ve sinyallerle uğraştım. Burada bir osiloskop görmenin sebebi de o yıllar."
     },
     {
       "year": "2014",
-      "title": "Hava Kuvvetleri",
-      "label": "Astsubay · 2014–2021",
-      "text": "İzmir, Ankara ve Adana’da bomba imha uzmanı olarak görev yaptım. Birliğin ikmal işleri ve stok takibiyle de ilgilendim. Bu sırada Anadolu Üniversitesinde işletme okudum."
+      "title": "İlk mesleğim",
+      "label": "Hava Kuvvetleri",
+      "text": "İzmir, Ankara ve Adana’da astsubay olarak görev yaptım. Saha görevlerinin yanında ikmal ve stok takibiyle de ilgilendim. Çalışırken Anadolu Üniversitesinde işletmeyi bitirdim."
     },
     {
       "year": "2021",
-      "title": "Bilgisayar mühendisliği",
+      "title": "Yeniden öğrenciydim",
       "label": "Kırıkkale Üniversitesi",
-      "text": "Yedi yılın ardından Hava Kuvvetlerinden ayrılıp yeniden öğrenci oldum. Bu kez Kırıkkale Üniversitesinde bilgisayar mühendisliğine başladım."
+      "text": "Yedi yılın sonunda görevimden ayrıldım. O yaz emlak ofisinde ve ardından bir depoda çalıştım. Sonbaharda bilgisayar mühendisliğine başladım."
+    },
+    {
+      "year": "2022",
+      "title": "Okulun yanında",
+      "label": "Mona Cafe · Ankara",
+      "text": "O yaz birkaç ay baristalık yaptım. Üniversite yıllarımdan bugüne kalan bir başka uğraşım da poster tasarlamak oldu. Tasarımlarımı hâlâ Etsy’de satıyorum."
     },
     {
       "year": "2024",
-      "title": "Vergi Bilinci",
-      "label": "GİB Teknoloji · Yaz stajı",
-      "text": "GİB’deki stajımda Vergi Bilinci portalına React ile yeni sayfalar ekledim. Resim yarışması için yazdığım panelde her öğrencinin bilgilerini gönderdiği resimle yan yana gösterdim."
+      "title": "İlk yaz stajım",
+      "label": "GİB Teknoloji",
+      "text": "Vergi Bilinci portalı için React ile sayfalar hazırladım. Bir de resim yarışması vardı. Öğrencilerin gönderdiği resimleri ve başvuru bilgilerini aynı ekranda toplayan paneli yazdım."
     },
     {
       "year": "2025",
-      "title": "GEZENTİ",
+      "title": "Mezuniyet",
       "label": "Başarsoft · Yaz stajı",
-      "text": "Son stajımı Başarsoft’ta yaptım. GEZENTİ’de gezmek istediğin yerleri seçince aralarındaki yolu haritada görebiliyorsun. Aynı yıl bilgisayar mühendisliğinden mezun oldum."
+      "text": "Son stajımda bir gezi uygulaması geliştirdim. O yıl bilgisayar mühendisliğini bitirdim. Mezuniyetin ardından işletmeler için web siteleri hazırlamaya başladım."
     }
   ],
   "experience": [
     {
-      "period": "2025 – Bugün",
-      "title": "Web geliştirme ve e-ticaret",
-      "place": "Bağımsız çalışmalar",
-      "text": "İşletmelere web siteleri hazırladım. Tedarikçiden gelen ürünleri mağazanın kategorilerine ayırdım ve Trendyol’daki ürünleri siteye aktardım."
+      "period": "Devam ediyor",
+      "title": "Ürün girişi ve mağaza düzeni",
+      "place": "FZD Store",
+      "text": "Tedarikçiden gelen XML dosyalarını kontrol ediyor, ürünleri kategorilere ayırıyor, açıklama ve görselleri Qukasoft panelinde düzenliyorum. Ana sayfa vitrinini ve menüleri hazırlıyorum.",
+      "kind": "catalog"
+    },
+    {
+      "period": "2025’ten bu yana",
+      "title": "Web siteleri ve ürün görselleri",
+      "place": "Bağımsız projeler",
+      "text": "Rina Cam & Ayna, ÖzkanWood ve ONRYLMZ için web siteleri yaptım. ÖzkanWood’un Trendyol mağazası için ürün ve vitrin görselleri hazırladım.",
+      "kind": "sites"
+    },
+    {
+      "period": "Öğrencilikten bu yana",
+      "title": "Poster tasarımı ve sipariş takibi",
+      "place": "Etsy · Kişisel mağaza",
+      "text": "Kendi poster tasarımlarımla 2.000’den fazla satış yaptım. Siparişlerin çoğu ABD’den geliyor. Baskı ve kargoyu iş ortağım üstleniyor. Ürünleri listeliyor, müşteri mesajlarını, teslimat ve iadeleri takip ediyorum.",
+      "kind": "etsy"
     },
     {
       "period": "Ağu – Eyl 2025",
-      "title": "Yazılım geliştirme stajyeri",
+      "title": "Yazılım geliştirme stajı",
       "place": "Başarsoft",
-      "text": "GEZENTİ’de kullanıcıların seçtiği durakları ve aralarındaki rotayı haritaya çizdim. Bunun için PostGIS ve OSRM’yi ASP.NET Core Web API’ye bağladım."
+      "text": "Gezi uygulamasında durakları kaydeden servisi geliştirdim. Seçilen duraklar arasındaki rotayı haritada gösterdim.",
+      "kind": "intern"
     },
     {
       "period": "Tem – Eyl 2024",
-      "title": "Frontend geliştirme stajyeri",
+      "title": "Web arayüzü geliştirme stajı",
       "place": "GİB Teknoloji",
-      "text": "React ile Vergi Bilinci portalına sayfalar ekledim. Resim yarışmasının başvurularını incelemek ve kaydetmek için bir panel hazırladım."
+      "text": "Vergi Bilinci portalına yeni sayfalar ekledim. Resim yarışmasının başvurularını incelemek için bir yönetim paneli hazırladım.",
+      "kind": "intern"
     },
     {
-      "period": "2014 – 2021",
-      "title": "Astsubay · Bomba imha uzmanı",
+      "period": "May – Tem 2022",
+      "title": "Barista",
+      "place": "Mona Cafe",
+      "text": "Üniversite döneminde Ankara’da birkaç ay barista olarak çalıştım.",
+      "kind": "short"
+    },
+    {
+      "period": "Ağu – Eki 2021",
+      "title": "Depo elemanı",
+      "place": "Benishti (Mertsa)",
+      "text": "Ankara’da kısa süreli bir depo işinde çalıştım.",
+      "kind": "short"
+    },
+    {
+      "period": "Haz – Ağu 2021",
+      "title": "Gayrimenkul danışmanı",
+      "place": "Bey Emlak",
+      "text": "Üniversite öncesinde Ankara’da gayrimenkul danışmanlığı yaptım.",
+      "kind": "short"
+    },
+    {
+      "period": "Eyl 2014 – May 2021",
+      "title": "Astsubay",
       "place": "Hava Kuvvetleri Komutanlığı",
-      "text": "İzmir, Ankara ve Adana’da görev yaptım. Saha görevlerinin yanında ikmal, stok takibi ve idari işlerle ilgilendim."
+      "text": "İzmir, Ankara ve Adana’da görev yaptım. Saha görevlerinin yanında birliğin ikmal, stok takibi ve idari işlerinde çalıştım.",
+      "kind": "field"
     }
   ],
   "education": [
@@ -92,20 +163,20 @@
   ],
   "skills": [
     {
-      "title": "Arayüz",
-      "items": "React, JavaScript, HTML, CSS, OpenLayers"
+      "title": "Mağaza ve katalog",
+      "items": "Qukasoft, XML, Excel, ürün girişi, kategori düzeni, vitrin ve ürün görselleri"
     },
     {
-      "title": "Sunucu ve API",
-      "items": "C#, ASP.NET Core MVC, Web API, Entity Framework Core, Python, Flask"
+      "title": "Sipariş takibi",
+      "items": "Etsy, Printify, müşteri yazışmaları, kargo ve iade takibi"
     },
     {
-      "title": "Veri",
-      "items": "SQL Server, MySQL, PostgreSQL, PostGIS"
+      "title": "Web ve veri",
+      "items": "Python, C#, ASP.NET Core, JavaScript, React, SQL, Trendyol API"
     },
     {
-      "title": "Uygulama ve araçlar",
-      "items": "Flutter, Unity, Git, GitHub, XML, Trendyol API"
+      "title": "Görsel hazırlama",
+      "items": "Canva, ürün görselleri, vitrin bannerları ve baskı ölçüleri"
     }
   ],
   "certificates": [
@@ -135,7 +206,63 @@
       "place": "Cisco"
     }
   ],
+  "work": [
+    {
+      "art": "vitrin",
+      "title": "FZD Store",
+      "category": "Ürün ve kategori düzeni",
+      "summary": "Bir kalemin mavi ve siyah seçenekleri bazen aynı üretici koduyla geliyor. Hangi fotoğrafın hangi ürüne ait olduğunu anlamak için önce barkodu ve stok kodunu kontrol ediyorum.",
+      "detail": "Qukasoft panelinde ürün adlarını, açıklamaları ve kategorileri düzenliyorum. Vitrini hazırladıktan sonra telefonda da kontrol ediyorum. Toplu girişlerde Excel ve kendi yazdığım XML aracını kullanıyorum.",
+      "tags": "Qukasoft, XML, Excel, Python",
+      "link": "https://www.fzdstore.com.tr/"
+    },
+    {
+      "art": "poster",
+      "title": "Etsy",
+      "category": "Kendi poster dükkânım",
+      "summary": "Öğrenciyken açtığım dükkânda 2.000’den fazla satış yaptım. Siparişlerin çoğu Amerika’dan geliyor.",
+      "detail": "Bir tasarımı farklı boylarda listeliyorum. Sipariş geldiğinde baskıyı ve gönderimi iş ortağım yapıyor. Müşteri başka bir ölçü istediğinde dosyayı ben hazırlıyorum. Kargo geciktiğinde ya da bir baskıyla ilgili soru geldiğinde de mesajı ben yanıtlıyorum.",
+      "tags": "Poster tasarımı, Printify, Sipariş takibi",
+      "link": ""
+    },
+    {
+      "art": "ahsap",
+      "title": "ÖzkanWood",
+      "category": "Web sitesi ve Trendyol görselleri",
+      "summary": "Trendyol’daki ürünleri ÖzkanWood’un sitesine aktardım. Ahşap kulplar için ürün görselleri ve mağaza vitrini için bannerlar hazırladım.",
+      "detail": "Web sitesini React ile geliştirdim. Ürün ve kategori bilgilerini Trendyol’dan almak için Python kullandım. Pazaryerinde ise ürün fotoğraflarını düzenledim ve vitrin görselleri hazırladım.",
+      "tags": "React, Trendyol API, Görsel düzenleme",
+      "link": "https://ozkanwood.netlify.app/"
+    },
+    {
+      "art": "rina",
+      "title": "Rina Cam & Ayna",
+      "category": "Müşteri işi · Web sitesi",
+      "summary": "Ankara’daki bir cam ve ayna işletmesinin sitesini yeniledim. Özel ölçü ayna, cam bölme ve vitrin işlerini ayrı sayfalarda anlattım.",
+      "detail": "Bir müşteri ölçülerini ve bulunduğu ilçeyi iletip teklif isteyebiliyor. İşletmenin daha önce yaptığı uygulamalara da yer verdim. Siteyi yayına aldıktan sonra Google Search Console üzerinden hangi sayfaların dizine girdiğini takip ettim.",
+      "tags": "Hizmet sayfaları, WhatsApp, Search Console",
+      "link": "https://rinacamayna.com/"
+    },
+    {
+      "art": "atolye",
+      "title": "ONRYLMZ",
+      "category": "CNC ve lazer kesim atölyesi",
+      "summary": "Atölyenin yaptığı işleri örnekleriyle gösteren bir web sitesi hazırladım. Ziyaretçiler ölçülerini veya çizim dosyalarını gönderip teklif isteyebiliyor.",
+      "detail": "CNC kesim, lazer kesim ve özel ahşap üretimi için ayrı içerikler hazırladım. Hizmetleri ve örnek işleri telefondan da rahatça inceleyebilmek için sayfa düzenini küçük ekranlara uyarladım.",
+      "tags": "React, Hizmet tanıtımı, Mobil arayüz",
+      "link": "https://onrylmz.net/"
+    }
+  ],
   "projects": [
+    {
+      "title": "XML’den ürün seçimi",
+      "category": "E-ticaret",
+      "summary": "Tedarikçinin XML dosyasından mağazaya girecek ürünleri seçen ve görsellerini ekleyen araç.",
+      "detail": "FZD Store için yazdığım bu araçta ürün listesini Excel’den düzenleyebiliyorum. Tek bir ürünü işaret eden kayıtlar XML’e giriyor. Birden fazla ürün eşleşirse o satır rapora ayrılıyor. Örnekte önce bir barkod seç, sonra diğer kalemin stok kodunu dene.",
+      "image": "shop",
+      "tags": "Python, XML, Excel, GitHub Actions",
+      "link": "https://github.com/Mebalci/fzd-xml"
+    },
     {
       "title": "Kayıp Eşya Platformu",
       "category": "Yapay zekâ",
@@ -144,15 +271,6 @@
       "detail": "Ben “lacivert sırt çantamı kaybettim” diye ilan versem, çantayı bulan kişi “mavi okul çantası” yazabilir. Bitirme projemde bu iki ilanı nasıl eşleştirebileceğimi araştırdım. Açıklamaları MiniLM ile karşılaştırdım. İlçe, marka ve renk gibi ayrıntıları da hesaba katıp aynı şehirdeki en yakın beş eşleşmeyi sıraladım.",
       "tags": "ASP.NET Core MVC, MySQL, Flask, MiniLM",
       "link": "https://github.com/Mebalci/KayipEsyaPlatformu"
-    },
-    {
-      "title": "FZD ürün aktarımı",
-      "category": "E-ticaret",
-      "summary": "Tedarikçinin XML dosyasından mağazaya girecek ürünleri seçen ve görsellerini ekleyen araç.",
-      "detail": "Mavi kalemle siyah kalemin üretici kodu aynı olabiliyor. Sadece o koda bakarsam mağazaya yanlış rengi ekleyebilirim. FZD için yazdığım araç barkodu, stok kodunu ve ürün kimliğini kontrol ediyor. Hangi ürün olduğu netleşmezse o satırı atlayıp rapora ekliyor.",
-      "image": "shop",
-      "tags": "Python, XML, Excel, GitHub Actions",
-      "link": "https://github.com/Mebalci/fzd-xml"
     },
     {
       "title": "GEZENTİ",
@@ -164,6 +282,15 @@
       "link": ""
     },
     {
+      "title": "UV baskı kataloğu",
+      "category": "Yayına alınmadı",
+      "image": "code",
+      "summary": "UV baskı için katalog ve içerik paneli.",
+      "detail": "Firma istediği görünümü bir referans site üzerinden tarif etti. O tasarıma göre bir katalog ve yönetim paneli geliştirdim. Firma daha sonra siteyi kullanmadı. Kaynak kodu aşağıda inceleyebilirsin.",
+      "tags": "Next.js, TypeScript, PostgreSQL, Payload CMS",
+      "link": "https://github.com/Mebalci/uv-baski-web-sitesi"
+    },
+    {
       "title": "Emin AutoPrime",
       "category": "Servis yönetimi",
       "image": "code",
@@ -171,15 +298,6 @@
       "detail": "Bir araç servise tekrar geldiğinde en son ne yapıldığını görmek gerekiyor. Servis kaydına işlem ve parça eklenebilen bir ekran hazırladım. Müşteri kendi araçlarını, çalışan ise üzerinde çalıştığı kayıtları görebiliyor.",
       "tags": "ASP.NET Core MVC, EF Core, SQL Server, Identity",
       "link": "https://github.com/Mebalci/EminAutoPrime"
-    },
-    {
-      "title": "ÖzkanWood",
-      "category": "E-ticaret",
-      "image": "code",
-      "summary": "ÖzkanWood’un Trendyol’daki ürünlerini kendi sitesinde de listeledim.",
-      "detail": "Ürünleri ikinci kez elle girmek yerine Trendyol’dan Python ile çektim. React tarafında ürünlerle kategorileri eşleştirdim. Bir kategoride ürün yoksa o kategori menüde görünmüyor. Ürün detayını ve sepeti de aynı siteye ekledim.",
-      "tags": "React, Python, Trendyol API, Netlify",
-      "link": "https://ozkanwood.netlify.app/"
     },
     {
       "title": "Motion Guard",
@@ -216,15 +334,6 @@
       "detail": "Oyunda topladığın her diploma ve bitirdiğin her görev not ortalamanı değiştiriyor. Beş görevi tamamlar ve sekiz diplomayı da bulursan 4,00 ortalamayla mezun oluyorsun.",
       "tags": "Unity, C#",
       "link": "https://youtu.be/1cR4Oe_EXP4"
-    },
-    {
-      "title": "ONRYLMZ",
-      "category": "Kurumsal web",
-      "image": "code",
-      "summary": "Ankara’da CNC ve lazer kesim yapan bir işletmenin hizmetlerini anlattığı site.",
-      "detail": "Ahşap işleme ve lazer kesim hizmetleri için ayrı içerikler hazırladım. Sayfaları React ile geliştirdim ve küçük ekranlarda da okunacak şekilde düzenledim.",
-      "tags": "React, SEO, CSS",
-      "link": "https://onrylmz.net/"
     }
   ]
 }

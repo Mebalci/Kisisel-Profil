@@ -2,7 +2,9 @@ import {
   esc,
   fields,
   sections,
-  covers,
+  choices,
+  trackLabels,
+  trackURL,
   maxLength,
   loadProfile,
   validate,
@@ -14,7 +16,11 @@ import { production, publish } from './publish.js';
 const $ = (s) => document.querySelector(s);
 const live = production(location) && window.top === window.self;
 const hints = {
-  profile: 'Bu alanlar site ve indirilebilir özgeçmiş için birlikte kullanılır.',
+  profile:
+    'Bu bilgiler tüm sürümlerde ortak. Karşılama yazısını ve CV özetini Başvuru sürümlerinden değiştir.',
+  tracks:
+    'Giriş yazısı, iletişim metni ve PDF seçilen işe göre değişir. Taslaklar yalnızca bu tarayıcıda açılır.',
+  work: 'İlk kayıt büyük gösterilir. Mevcut görsellerden birini seçebilir veya yalnızca yazıyla yeni bir iş ekleyebilirsin.',
   projects: 'İlk üç proje öne çıkar. Uygun projeler için etkileşimli örnek seçebilirsin.',
   chapters: 'Yılları eskiden yeniye sırala. Bugün ekranı profilden otomatik oluşturulur.',
   experience: 'En güncel deneyim en üstte olsun.',
@@ -50,18 +56,30 @@ function confirmChange(title, description, action) {
 }
 function editField(row, key, label, index) {
   const val = esc(row[key]);
-  const area = ['lead', 'text', 'intro', 'focus', 'summary', 'detail', 'contact', 'items'].includes(key);
+  const area = [
+    'lead',
+    'text',
+    'intro',
+    'focus',
+    'summary',
+    'detail',
+    'contact',
+    'items',
+    'tools',
+    'sample',
+    'story',
+  ].includes(key);
   const wide = area || ['link', 'tags', 'place'].includes(key);
   const attrs =
     ' data-key="' + key + '" data-index="' + index + '" maxlength="' + maxLength(current, key) + '"';
   let input;
   if (area) input = '<textarea rows="' + (val.length > 150 ? 5 : 3) + '"' + attrs + '>' + val + '</textarea>';
-  else if (key === 'image')
+  else if (Object.hasOwn(choices, key))
     input =
       '<select' +
       attrs +
       '>' +
-      Object.entries(covers)
+      Object.entries(choices[key])
         .map(
           ([id, title]) =>
             '<option value="' + id + '" ' + (val === id ? 'selected' : '') + '>' + title + '</option>',
@@ -80,6 +98,8 @@ function editField(row, key, label, index) {
   return '<label class="' + (wide ? 'wide' : '') + '">' + label + input + '</label>';
 }
 function rowTitle(row, index) {
+  if (current === 'tracks') return trackLabels[index] + ' · ' + row.title;
+
   return [row.year, row.title || 'Yeni kayıt', row.place].filter(Boolean).join(' · ');
 }
 function render(open = 0) {
@@ -101,7 +121,7 @@ function render(open = 0) {
     .querySelector('[aria-current]')
     .scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'instant' });
   $('h1').textContent = sections[current];
-  $('#add').hidden = single;
+  $('#add').hidden = single || current === 'tracks';
   $('#hint').textContent = hints[current] || 'Kayıtları düzenle veya görünmesini istediğin sıraya taşı.';
   const list = single ? [data.profile] : data[current];
   $('#edit').innerHTML = list
@@ -110,6 +130,23 @@ function render(open = 0) {
         .map(([key, label]) => editField(row, key, label, i))
         .join('');
       if (single) return '<div class="editor">' + inputs + '</div>';
+      if (current === 'tracks') {
+        return (
+          '<details class="panel" ' +
+          (i === open ? 'open' : '') +
+          '><summary>' +
+          esc(rowTitle(row, i)) +
+          '</summary><div class="editor">' +
+          inputs +
+          '<div class="row-tools"><button data-show="' +
+          i +
+          '">Taslağı gör</button><button data-pdf="' +
+          i +
+          '">CV indir</button><button data-link="' +
+          i +
+          '">Bağlantıyı kopyala</button></div></div></details>'
+        );
+      }
       return (
         '<details class="panel" ' +
         (open === i ? 'open' : '') +
@@ -147,10 +184,39 @@ function bind() {
     const row = current === 'profile' ? data.profile : data[current][index];
     row[key] = e.target.value;
     const summary = e.target.closest('details')?.querySelector('summary');
-    if (summary) summary.textContent = rowTitle(row, index);
+    if (summary) summary.textContent = rowTitle(row, Number(index));
     save();
   };
-  $('#edit').onclick = (e) => {
+  $('#edit').onclick = async (e) => {
+    const { link, show, pdf } = e.target.dataset;
+    if (link !== undefined) {
+      const href = trackURL(new URL('../', location.href), Number(link));
+      try {
+        await navigator.clipboard.writeText(href);
+        warn(
+          live
+            ? 'Yayımlanmış sürümün bağlantısı kopyalandı.'
+            : 'Özel önizleme bağlantısı kopyalandı. Yalnızca kendi hesabında açılır.',
+        );
+      } catch {
+        window.prompt('Bağlantıyı kopyala', href);
+      }
+      return;
+    }
+    if (show !== undefined) {
+      preview(Number(show));
+      return;
+    }
+    if (pdf !== undefined) {
+      try {
+        validate(data);
+        const { download } = await import('../assets/cv.js');
+        await download(data, Number(pdf));
+      } catch (err) {
+        warn(err.message);
+      }
+      return;
+    }
     const action = e.target.dataset.action;
     if (!action) return;
     const list = data[current];
@@ -170,18 +236,34 @@ function bind() {
     const list = data[current];
     if (list.length >= (current === 'chapters' ? 15 : 50))
       return warn('Bu bölümdeki kayıt sınırına ulaştın.');
-    list.push(Object.fromEntries(Object.keys(fields[current]).map((k) => [k, k === 'image' ? 'code' : ''])));
+    list.push(
+      Object.fromEntries(
+        Object.keys(fields[current]).map((k) => [
+          k,
+          k === 'image' ? 'code' : k === 'art' ? 'none' : k === 'kind' ? 'job' : '',
+        ]),
+      ),
+    );
     reveal(list.length - 1);
     $('.panel[open] input').focus({ preventScroll: true });
   };
-  $('#preview').onclick = () => {
+  function preview(i = 0) {
     try {
       validate(data);
-      if (save()) window.open('../?taslak=1', '_blank', 'noopener');
+      if (save()) window.open(trackURL(new URL('../', location.href), i, true), '_blank', 'noopener');
     } catch (err) {
       warn(err.message);
     }
-  };
+  }
+  $('#preview').onclick = () =>
+    preview(
+      current === 'tracks'
+        ? Math.max(
+            0,
+            [...document.querySelectorAll('details')].findIndex((d) => d.open),
+          )
+        : 0,
+    );
   $('#reset').onclick = () =>
     confirmChange(
       'Taslak sıfırlansın mı?',
@@ -285,6 +367,7 @@ async function start() {
     const saved = JSON.parse(localStorage.getItem(draftKey));
     if (saved?.data && saved?.base && JSON.stringify(saved.data) !== JSON.stringify(saved.base)) {
       validate(saved.base);
+      upgrade(saved.data);
       if (
         Object.keys(fields).some((key) =>
           key === 'profile' ? !saved.data.profile : !Array.isArray(saved.data[key]),

@@ -22,113 +22,173 @@ function library() {
     document.head.append(s);
   });
 }
-export async function download(data) {
+import { trackKeys } from './model.js';
+
+export async function download(data, index = 0) {
   const [fonts] = await Promise.all([Promise.all(styles.map(([name]) => bytes(name + '.ttf'))), library()]);
-  const doc = renderCV(window.jspdf.jsPDF, data, fonts);
-  doc.save(data.profile.name.replaceAll(' ', '-') + '-CV.pdf');
+  const doc = renderCV(window.jspdf.jsPDF, data, fonts, index);
+  doc.save(data.profile.name.replaceAll(' ', '-') + '-' + trackKeys[index] + '-CV.pdf');
 }
-export function renderCV(PDF, data, fonts) {
+export function selectedJobs(data, index) {
+  const order = [
+    ['catalog', 'etsy', 'sites', 'job', 'field'],
+    ['field', 'intern', 'job', 'sites'],
+    ['catalog', 'etsy', 'field', 'job', 'sites'],
+  ][index] || ['job'];
+  const selected = data.experience
+    .filter((r) => order.includes(r.kind))
+    .sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+  return {
+    selected: selected.length ? selected : data.experience,
+    more: selected.length ? data.experience.filter((r) => !order.includes(r.kind)) : [],
+  };
+}
+
+// Extra contact is only passed by an offline export. No phone field is stored by the website.
+export function renderCV(PDF, data, fonts, index = 0, extraContact = '') {
   const doc = new PDF({ unit: 'pt', format: 'a4', compress: true, putOnlyUsedFonts: true });
   styles.forEach(([name, style], i) => {
     doc.addFileToVFS(name + '.ttf', fonts[i]);
     doc.addFont(name + '.ttf', 'Manrope', style);
   });
-  const p = data.profile;
-  doc.setProperties({ title: p.name + ' · Özgeçmiş', author: p.name });
-  const ink = '#191A18',
-    text = '#373833',
-    copper = '#AC3419',
-    width = 505;
-  let y = 56;
-  function font(size, bold = false, color = text) {
+  const p = data.profile,
+    t = data.tracks[index] || data.tracks[0],
+    { selected, more } = selectedJobs(data, index);
+  doc.setProperties({ title: p.name + ' · ' + t.title, author: p.name });
+  const ink = '#181A17',
+    body = '#343632',
+    accent = '#A1361D',
+    gray = '#54564F',
+    rule = '#CCCFC7';
+  const left = 42,
+    right = 553,
+    width = right - left;
+  let y = 53;
+  const mode = (size, bold = false, color = body) =>
     doc
       .setFont('Manrope', bold ? 'bold' : 'normal')
       .setFontSize(size)
       .setTextColor(color);
-  }
-  function page() {
+  function room(height) {
+    if (y + height <= 793) return;
     doc.addPage();
-    y = 48;
-    font(10, true, ink);
-    doc.text(p.name, 45, y);
-    y += 22;
+    y = 39;
+    mode(10, true, ink).text(p.name, left, y);
+    y += 24;
   }
-  function room(h) {
-    if (y + h > 794) page();
+  function lines(value, size, bold = false, maxWidth = width) {
+    mode(size, bold);
+    return doc.splitTextToSize(value, maxWidth);
   }
-  function lines(value, size, bold = false) {
-    font(size, bold);
-    return doc.splitTextToSize(value, width);
-  }
-  function write(row, size = 10.5, bold = false, color = text, link = '') {
-    font(size, bold, color);
-    const arr = Array.isArray(row) ? row : lines(row, size, bold);
-    for (const t of arr) {
-      room(size * 1.38);
-      font(size, bold, color);
-      if (link) doc.textWithLink(t, 45, y, { url: link });
-      else doc.text(t, 45, y);
-      y += size * 1.38;
+  function write(text, size = 10.4, bold = false, color = body, href = '') {
+    for (const line of lines(text, size, bold)) {
+      room(size * 1.35);
+      mode(size, bold, color);
+      if (href) doc.textWithLink(line, left, y, { url: href });
+      else doc.text(line, left, y);
+      y += size * 1.35;
     }
   }
-  function heading(label) {
-    room(96);
-    y += 14;
-    write(label, 14, true, copper);
-    doc.setDrawColor('#C7C8C1');
-    doc.line(45, y - 9, 550, y - 9);
-    y += 9;
+  function header(title) {
+    room(66);
+    y += 12;
+    mode(12.4, true, accent).text(title, left, y);
+    doc
+      .setDrawColor(rule)
+      .setLineWidth(0.55)
+      .line(left + doc.getTextWidth(title) + 12, y - 4, right, y - 4);
+    y += 20;
   }
-  function block(title, body, link = '') {
-    const a = lines(title, 11, true),
-      b = lines(body, 10.4);
-    room(a.length * 15.2 + b.length * 14.4 + 9);
-    write(a, 11, true, ink, link);
-    y += 2;
-    write(b, 10.4);
-    y += 9;
+  function links(pairs, size = 10) {
+    let x = left;
+    for (const [label, href] of pairs) {
+      const span = mode(size, true).getTextWidth(label);
+      if (span > width) {
+        if (x > left) y += 16;
+        write(label, size, true, ink, href);
+        x = left;
+        continue;
+      }
+      if (x + span > right) {
+        x = left;
+        y += 16;
+      }
+      room(16);
+      mode(size, true, ink);
+      doc.textWithLink(label, x, y, { url: href });
+      doc
+        .setDrawColor(gray)
+        .setLineWidth(0.45)
+        .line(x, y + 2, x + span, y + 2);
+      x += span + 18;
+    }
+    if (x > left) y += 16;
   }
-  doc.setFillColor(25, 26, 24);
-  doc.rect(0, 0, 595.28, 9, 'F');
-  write(p.name, 26, true, ink);
-  write(p.title + '  /  ' + p.role, 12, true, copper);
+  function row(title, date, description, compact = false) {
+    const size = compact ? 10.1 : 10.9;
+    const dateWidth = mode(9.4).getTextWidth(date);
+    const fit = mode(size, !compact).getTextWidth(title) + dateWidth + 12 < width;
+    const height = fit ? 16 : lines(title, size, !compact).length * size * 1.35 + 15;
+    const n = description ? lines(description, 10.15).length : 0;
+    room(Math.min(110, height + 14 * n));
+    if (fit) {
+      mode(size, !compact, ink).text(title, left, y);
+      mode(9.4, false, gray).text(date, right, y, { align: 'right' });
+      y += compact ? 15 : 16;
+    } else {
+      write(title, size, !compact, ink);
+      write(date, 9.4, false, gray);
+    }
+    if (description) write(description, 10.15);
+    y += compact ? 2 : 7;
+  }
+  doc.setFillColor(accent).rect(left, 24, 24, 3.2, 'F');
+  write(p.name, 23, true, ink);
+  write(t.title, 13.7, true, accent);
+  y += 2;
+  write([p.location, extraContact, p.email].filter(Boolean).join('    /    '), 10.2, false, ink);
+  y += 1;
+  links(
+    [
+      ['LinkedIn', p.linkedin],
+      ['GitHub', p.github],
+      ...data.work
+        .filter((w) => w.link)
+        .slice(0, 4)
+        .map((w) => [w.title, w.link]),
+    ],
+    9.5,
+  );
   y += 6;
-  write(p.location + '    ·    ' + p.email, 10, false, ink, 'mailto:' + p.email);
-  const links = [
-    ['LinkedIn', p.linkedin],
-    ['GitHub', p.github],
-    ['Portfolyo', 'https://mebalci.github.io/Kisisel-Profil/'],
-  ];
-  font(10, true, copper);
-  links.forEach(([title, href], i) => doc.textWithLink(title, 45 + i * 65, y, { url: href }));
-  y += 25;
-  write(p.intro + ' ' + p.focus, 10.4);
-  heading('Deneyim');
-  for (const r of data.experience) block(r.title + '  /  ' + r.place + '  ·  ' + r.period, r.text);
-  heading('Eğitim');
-  for (const r of data.education) {
-    write(r.title + '  ·  ' + r.text + '  /  ' + r.place + '  ·  ' + r.period, 10.2);
-    y += 4;
+  write(t.summary, 10.6);
+  header('İlgili deneyim');
+  for (const job of selected) row(job.place + '  /  ' + job.title, job.period, job.text);
+  if (more.length) {
+    header('Diğer deneyimler');
+    for (const job of more) row(job.place + '  /  ' + job.title, job.period, null, true);
   }
-  if (y > 525) page();
-  heading('Projeler');
-  for (const r of data.projects) block(r.title + '  /  ' + r.tags, r.summary, r.link);
-  heading('Teknik beceriler');
-  for (const r of data.skills) {
-    write(r.title + '  /  ' + r.items, 10.3);
-    y += 3;
+  if (t.sample) {
+    header('Uygulamadan bir örnek');
+    write(t.sample, 10.35);
   }
-  heading('Sertifikalar');
-  for (const r of data.certificates) {
-    write(r.title + '  ·  ' + r.place + '  ·  ' + r.period, 10.3);
-    y += 3;
+  header('Eğitim');
+  for (const edu of data.education)
+    row(edu.title + '  /  ' + edu.place + '  ·  ' + edu.text, edu.period, null, true);
+  header('Beceri ve araçlar');
+  write(t.tools, 10.3);
+  if (index === 1) {
+    const tech = data.certificates.filter((c) => /cisco/i.test(c.place));
+    if (tech.length) {
+      y += 5;
+      write('Cisco   /   ' + tech.map((c) => c.title + ' (' + c.period + ')').join('  ·  '), 9.6);
+    }
   }
-  const n = doc.getNumberOfPages();
-  for (let i = 1; i <= n; i++) {
-    doc.setPage(i);
-    font(9, false, text);
-    doc.text(p.email, 45, 816);
-    doc.text(i + ' / ' + n, 550, 816, { align: 'right' });
+  const total = doc.getNumberOfPages();
+  for (let n = 1; n <= total; n++) {
+    doc.setPage(n);
+    doc.setLineWidth(0.6).setDrawColor(rule).line(left, 798, right, 798);
+    mode(9, false, gray).textWithLink(p.email, left, 815, { url: 'mailto:' + p.email });
+    doc.text(n + ' / ' + total, right, 815, { align: 'right' });
   }
   return doc;
 }

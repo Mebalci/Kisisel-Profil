@@ -84,6 +84,23 @@ export function mountScope({ select, stop, end, announce }) {
           stroke(radius * cos(b) * 1.15, radius * sin(b), !i);
         }
       }
+    } else if (active === '2022') {
+      // Coffee cup: cup, handle, saucer and three live steam traces.
+      for (let k = 0; k < 3; k++) {
+        const y = k * 3;
+        path.moveTo(-122, -26 + y);
+        path.bezierCurveTo(-110, 158 + y, 70, 158 + y, 82, -26 + y);
+        path.ellipse(-20, -26 + y, 102, 15, 0, Math.PI * 2, Math.PI * 3);
+        path.moveTo(81, -10 + y);
+        path.bezierCurveTo(167, -33 + y, 151, 70 + y, 47, 69 + y);
+        path.moveTo(152, 118 + y);
+        path.ellipse(-20, 118 + y, 172, 14, 0, 0, tau);
+        for (let j = -1; j <= 1; j++)
+          for (let i = 0; i <= 90; i++) {
+            const p = i / 90;
+            stroke(j * 52 - 20 + (6 + p * 8) * sin(p * 6 + t * 2 + j * 0.9) + k * 3, -50 - p * 105, !i);
+          }
+      }
     } else if (active === '2024') {
       for (let j = 0; j < 3; j++)
         for (let k = 0; k < 3; k++)

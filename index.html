@@ -4,29 +4,30 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f6f2" />
-    <title>Muhammed Emin Balcı — Bilgisayar Mühendisi</title>
+    <title>Muhammed Emin Balcı · E-ticaret ve ürün içerikleri</title>
     <meta
       name="description"
-      content="Muhammed Emin Balcı, bilgisayar mühendisi. Ankara’da geliştirdiğim web uygulamaları, projelerim ve özgeçmişim."
+      content="Muhammed Emin Balcı. E-ticaret, ürün içeriği ve katalog çalışmaları, web siteleri ve özgeçmiş."
     />
     <link rel="canonical" href="https://mebalci.github.io/Kisisel-Profil/" />
-    <meta property="og:title" content="Muhammed Emin Balcı — Bilgisayar Mühendisi" />
+    <meta property="og:title" content="Muhammed Emin Balcı · E-ticaret ve ürün içerikleri" />
     <meta
       property="og:description"
-      content="Ankara’da geliştirdiğim web uygulamaları, kodları ve üç küçük örnek."
+      content="FZD Store’da ürünlerle, Etsy’de posterlerle, işimi kolaylaştırmak için de yazılımla uğraşıyorum."
     />
     <meta property="og:image" content="https://mebalci.github.io/Kisisel-Profil/assets/mb06.webp" />
     <meta property="og:locale" content="tr_TR" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/base.woff2" as="font" crossorigin />
     <link rel="stylesheet" href="assets/main.css" />
+    <link rel="stylesheet" href="assets/work.css" />
     <link rel="modulepreload" href="assets/model.js" />
     <link rel="modulepreload" href="assets/instrument.js" />
     <link rel="preload" href="profil.json" as="fetch" crossorigin />
     <script type="module" src="assets/app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#projeler">Projelere geç</a>
+    <a class="skip" href="#isler">İşlerime geç</a>
     <main>
       <section class="cover wrap" id="giris" aria-label="Profil ve zaman çizelgesi">
         <header class="mast">
@@ -34,8 +35,9 @@
             ><img src="assets/mark.svg" width="61" height="38" alt=""
           /></a>
           <nav id="nav" aria-label="Ana menü">
-            <a href="#projeler">Projeler</a>
-            <a href="#hakkimda">Hakkımda</a>
+            <a href="#isler">İşlerim</a>
+            <a href="#hakkimda">Özgeçmiş</a>
+            <a href="#projeler">Yazılım</a>
             <a href="#iletisim">İletişim</a>
           </nav>
           <div class="tools">
@@ -63,7 +65,8 @@
             <div id="scene" aria-live="polite" aria-atomic="true">
               <h1>Muhammed<br />Emin Balcı</h1>
               <p>
-                Bilgisayar mühendisiyim. Web uygulamaları yazıyorum ve kendi e-ticaret mağazamı işletiyorum.
+                Bilgisayar mühendisiyim. FZD Store’da ürünleri siteye ekliyor, kategorileri düzenliyor ve
+                mağazanın vitriniyle ilgileniyorum.
               </p>
             </div>
             <div class="socials">
@@ -153,14 +156,34 @@
       </section>
       <noscript
         ><div class="wrap">
-          Yedi yıl Hava Kuvvetlerinde görev yaptım. 2025’te Kırıkkale Üniversitesi Bilgisayar Mühendisliğinden
-          mezun oldum. <a href="https://github.com/Mebalci">GitHub</a> ·
+          Etsy’de kendi hazırladığım posterleri satıyorum. Kırıkkale Üniversitesi Bilgisayar Mühendisliği
+          mezunuyum. <a href="https://github.com/Mebalci">GitHub</a> ·
           <a href="mailto:meminbalci06@gmail.com">E-posta</a>
         </div></noscript
       >
+      <section class="section wrap" id="isler">
+        <h2>Yaptığım işler</h2>
+        <div id="gallery"></div>
+      </section>
+      <section class="section wrap bio" id="hakkimda">
+        <div>
+          <h2>Hikâyem</h2>
+          <div id="about"></div>
+          <button data-cv class="ink"><span data-icon="download"></span>CV indir</button>
+        </div>
+        <div class="resume">
+          <div id="tabs" role="tablist" aria-label="Özgeçmiş">
+            <button id="deneyim" data-key="experience" role="tab">Deneyim</button>
+            <button id="egitim" data-key="education" role="tab">Eğitim</button>
+            <button id="beceriler" data-key="skills" role="tab">Beceriler</button>
+            <button id="sertifikalar" data-key="certificates" role="tab">Sertifikalar</button>
+          </div>
+          <div id="records" role="tabpanel" tabindex="0"></div>
+        </div>
+      </section>
       <section class="section wrap" id="projeler">
         <div class="section-title">
-          <h2>Projeler</h2>
+          <h2>Yazılım projeleri</h2>
           <a class="text-link" id="repo" target="_blank" rel="noopener"
             >GitHub profilim<span data-icon="github"></span
           ></a>
@@ -175,22 +198,6 @@
           </summary>
           <div id="archive"></div>
         </details>
-      </section>
-      <section class="section wrap bio" id="hakkimda">
-        <div>
-          <h2>Hakkımda</h2>
-          <div id="about"></div>
-          <button data-cv class="ink"><span data-icon="download"></span>CV indir</button>
-        </div>
-        <div class="resume">
-          <div id="tabs" role="tablist" aria-label="Özgeçmiş">
-            <button id="deneyim" data-key="experience" role="tab">Deneyim</button>
-            <button id="egitim" data-key="education" role="tab">Eğitim</button>
-            <button id="beceriler" data-key="skills" role="tab">Beceriler</button>
-            <button id="sertifikalar" data-key="certificates" role="tab">Sertifikalar</button>
-          </div>
-          <div id="records" role="tabpanel" tabindex="0"></div>
-        </div>
       </section>
       <section class="section wrap" id="iletisim">
         <h2>İletişim</h2>
